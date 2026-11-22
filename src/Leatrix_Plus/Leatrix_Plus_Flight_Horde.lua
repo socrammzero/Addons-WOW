@@ -42,6 +42,7 @@
 				["0.43:0.93:0.61:0.75:0.67:0.63:0.62:0.31:0.49:0.27"] = 880, -- Booty Bay, Stonard, Rog'mar, Hammerfall, Tarren Mill
 				["0.43:0.93:0.61:0.75:0.67:0.63:0.62:0.31:0.49:0.27:0.44:0.19"] = 1018, -- Booty Bay, Stonard, Rog'mar, Hammerfall, Tarren Mill, Undercity
 				["0.43:0.93:0.61:0.75:0.67:0.63:0.62:0.31:0.67:0.30"] = 853, -- Booty Bay, Stonard, Rog'mar, Hammerfall, Revantusk Village
+				["0.43:0.93:0.61:0.75:0.67:0.63:0.62:0.31:0.49:0.27:0.38:0.24"] = 953, -- Booty Bay, Stonard, Rog'mar, Hammerfall, Tarren Mill, The Sepulcher
 
 				-- Horde: Flame Crest (Burning Steppes)
 				["0.56:0.61:0.61:0.75:0.43:0.93"] = 472, -- Flame Crest, Stonard, Booty Bay
@@ -171,6 +172,8 @@
 				["0.67:0.30:0.62:0.31:0.67:0.63"] = 418, -- Revantusk Village, Hammerfall, Rog'mar
 				["0.67:0.30:0.62:0.31:0.67:0.63:0.61:0.75"] = 572, -- Revantusk Village, Hammerfall, Rog'mar, Stonard
 				["0.67:0.30:0.62:0.31:0.67:0.63:0.61:0.75:0.45:0.84"] = 760, -- Revantusk Village, Hammerfall, Rog'mar, Stonard, Grom'gol
+				["0.67:0.30:0.44:0.19:0.55:0.57:0.45:0.84:0.43:0.93"] = 780, -- Revantusk Village, Undercity, Kargath, Grom'gol, Booty Bay
+				["0.67:0.30:0.62:0.31:0.67:0.63:0.61:0.75:0.43:0.93"] = 832, -- Revantusk Village, Hammerfall, Rog'mar, Stonard, Booty Bay
 
 				-- Horde: Stonard (Swamp of Sorrows)
 				["0.61:0.75:0.43:0.93"] = 260, -- Stonard, Booty Bay
@@ -347,6 +350,7 @@
 				["0.46:0.30:0.63:0.44:0.55:0.42"] = 348, -- Bloodvenom Post, Orgrimmar, Splintertree Post
 				["0.46:0.30:0.56:0.53:0.61:0.80"] = 545, -- Bloodvenom Post, Crossroads, Gadgetzan
 				["0.46:0.30:0.64:0.23:0.57:0.33"] = 272, -- Bloodvenom Post, Everlook, Tainted Foothills
+				["0.46:0.30:0.64:0.23:0.57:0.33:0.59:0.30"] = 309, -- Bloodvenom Post, Everlook, Tainted Foothills, Summit of Eternity
 
 				-- Horde: Camp Mojache (Feralas)
 				["0.44:0.69:0.61:0.80"] = 201, -- Camp Mojache, Gadgetzan
@@ -663,6 +667,7 @@
 				["0.63:0.44:0.63:0.36:0.64:0.23:0.57:0.33"] = 310, -- Orgrimmar, Valormok, Everlook, Tainted Foothills
 				["0.63:0.44:0.64:0.23:0.57:0.33"] = 401, -- Orgrimmar, Everlook, Tainted Foothills
 				["0.63:0.44:0.63:0.36:0.64:0.23:0.57:0.33:0.59:0.30"] = 347, -- Orgrimmar, Valormok, Everlook, Tainted Foothills, Summit of Eternity
+				["0.63:0.44:0.64:0.23:0.57:0.33:0.59:0.30"] = 438, -- Orgrimmar, Everlook, Tainted Foothills, Summit of Eternity
 
 				-- Horde: Ratchet (The Barrens)
 				["0.61:0.55:0.56:0.53:0.55:0.73:0.61:0.80"] = 345, -- Ratchet, Crossroads, Freewind Post, Gadgetzan
@@ -793,6 +798,8 @@
 				["0.57:0.33:0.64:0.23:0.63:0.36"] = 161, -- Tainted Foothills, Everlook, Valormok
 				["0.57:0.33:0.64:0.23:0.63:0.36:0.56:0.53:0.53:0.61"] = 318, -- Tainted Foothills, Everlook, Valormok, Crossroads, Camp Taurajo
 				["0.57:0.33:0.64:0.23:0.63:0.36:0.56:0.53:0.55:0.73:0.61:0.80"] = 430, -- Tainted Foothills, Everlook, Valormok, Crossroads, Freewind Post, Gadgetzan
+				["0.57:0.33:0.64:0.23:0.63:0.36:0.56:0.53:0.61:0.55"] = 295, -- Tainted Foothills, Everlook, Valormok, Crossroads, Ratchet
+				["0.57:0.33:0.64:0.23:0.63:0.44:0.45:0.56:0.32:0.58"] = 492, -- Tainted Foothills, Everlook, Orgrimmar, Thunder Bluff, Shadowprey Village
 
 				-- Horde: Thunder Bluff (Mulgore)
 				["0.45:0.56:0.61:0.80"] = 290, -- Thunder Bluff, Gadgetzan
@@ -887,6 +894,9 @@
 				["0.59:0.30:0.57:0.33:0.64:0.23:0.63:0.36:0.45:0.56"] = 352, -- Summit of Eternity, Tainted Foothills, Everlook, Valormok, Thunder Bluff
 				["0.59:0.30:0.57:0.33:0.64:0.23:0.63:0.36:0.56:0.53:0.55:0.73:0.61:0.80"] = 468, -- Summit of Eternity, Tainted Foothills, Everlook, Valormok, Crossroads, Freewind Post, Gadgetzan
 				["0.59:0.30:0.57:0.33:0.64:0.23:0.63:0.36:0.56:0.53:0.55:0.73:0.61:0.80:0.50:0.76"] = 532, -- Summit of Eternity, Tainted Foothills, Everlook, Valormok, Crossroads, Freewind Post, Gadgetzan, Marshal's Refuge
+				["0.59:0.30:0.57:0.33:0.64:0.23:0.63:0.36:0.45:0.56:0.32:0.58"] = 447, -- Summit of Eternity, Tainted Foothills, Everlook, Valormok, Thunder Bluff, Shadowprey Village
+				["0.59:0.30:0.57:0.33:0.64:0.23:0.63:0.36:0.56:0.53:0.57:0.64"] = 399, -- Summit of Eternity, Tainted Foothills, Everlook, Valormok, Crossroads, Brackenwall Village
+				["0.59:0.30:0.57:0.33:0.64:0.23:0.63:0.36:0.56:0.53:0.44:0.69:0.42:0.79"] = 531, -- Summit of Eternity, Tainted Foothills, Everlook, Valormok, Crossroads, Camp Mojache, Cenarion Hold
 
 			},
 

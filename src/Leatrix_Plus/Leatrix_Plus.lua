@@ -1,5 +1,5 @@
 ----------------------------------------------------------------------
--- 	Leatrix Plus 1.60.36 (20th November 2026)
+-- 	Leatrix Plus 1.60.37 (22nd November 2026)
 ----------------------------------------------------------------------
 
 --	01:Functions 02:Locks,  03:Restart 40:Player
@@ -18,7 +18,7 @@
 	local void
 
 	-- Version
-	LeaPlusLC["AddonVer"] = "1.60.36"
+	LeaPlusLC["AddonVer"] = "1.60.37"
 
 	-- Get locale table
 	local void, Leatrix_Plus = ...

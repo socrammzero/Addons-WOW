@@ -466,6 +466,5 @@ L["ROADMAP_TOOLTIP_TEXT"] = "La hoja de ruta técnica define el trabajo planific
 L["NEXT_SCAN_MESSAGE"] = "Se puede iniciar un escaneo completo en %s minutos y %s segundos."
 L["LIST_ADD_ITEM_HEADER"] = "Añadir objeto a la lista de compras"
 
-
   return L
 end

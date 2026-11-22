@@ -1536,6 +1536,7 @@ if GameLocale == "esES" then
 	L["Zul'Gurub"] = "Zul'Gurub"
 	L["Zul'Lor"] = "Zul'Lor"
 
+
 	L["Redridge Pass"] = "Paso de Crestagrana"
 	L["The Hidden Reach (requires Crescent Key)"] = "El Tramo Oculto (requiere Llave creciente)"
 	L["Blackmaw Grove"] = "Arboleda Faucenegra"
@@ -1554,6 +1555,17 @@ if GameLocale == "esES" then
 	L["Spawns in one of %d places."] = "Aparece en uno de %d lugares."
 	L["These rares may not spawn. If one does, it will be in one of %d places."] = "Es posible que estos raros no aparezcan. Si aparece uno, estará en uno de %d lugares."
 	L["May not spawn. If it does, it will be in one of %d places."] = "Es posible que no aparezca. Si lo hace, estará en uno de %d lugares."
+	-- v1.60.36
+	L["Color"] = "Color"
+	L["Colors"] = "Colores"
+	L["Tint color"] = "Color del tinte"
+	L["explored"] = "explorado"
+	L["Click to show discovery areas."] = "Haz clic para mostrar las áreas de descubrimiento."
+	L["Show explored areas"] = "Mostrar áreas exploradas"
+	L["Areas to discover"] = "Áreas por descubrir"
+	L["Explored areas"] = "Áreas exploradas"
+	L["If checked, discovery areas you have already explored will be shown too, with a green tint and their numbers in grey.|n|nIf unchecked, only areas you still need to discover will be shown."] = "Si está seleccionado, también se mostrarán las áreas de descubrimiento que ya has explorado, con un tinte verde y sus números en gris.|n|nSi está desmarcado, solo se mostrarán las áreas que aún te quedan por descubrir."
+	L["If checked, a button will be added to the map which lets you show discovery areas.|n|nStepping inside a discovery area will discover that area and remove the fog of war from that part of the map.  So if you want to fully explore a zone, just go to each of the discovery areas.|n|nBy default, only areas you still need to discover are shown.  You can change this in the configuration panel."] = "Si está seleccionado, se añadirá un botón al mapa que te permite mostrar las áreas de descubrimiento.|n|nAl entrar en un área de descubrimiento, descubrirás esa área y se eliminará la niebla de guerra de esa parte del mapa.  Así que, si quieres explorar por completo una zona, solo tienes que ir a cada una de las áreas de descubrimiento.|n|nDe forma predeterminada, solo se muestran las áreas que aún tienes que descubrir.  Puedes cambiar esto en el panel de configuración."
 end
 
 ----------------------------------------------------------------------
@@ -2297,6 +2309,7 @@ if GameLocale == "esMX" then
 	L["Zul'Gurub"] = "Zul'Gurub"
 	L["Zul'Lor"] = "Zul'Lor"
 
+
 	L["Redridge Pass"] = "Paso de Crestagrana"
 	L["The Hidden Reach (requires Crescent Key)"] = "El Tramo Oculto (requiere Llave creciente)"
 	L["Blackmaw Grove"] = "Arboleda Faucenegra"
@@ -2315,6 +2328,17 @@ if GameLocale == "esMX" then
 	L["Spawns in one of %d places."] = "Aparece en uno de %d lugares."
 	L["These rares may not spawn. If one does, it will be in one of %d places."] = "Es posible que estos raros no aparezcan. Si aparece uno, estará en uno de %d lugares."
 	L["May not spawn. If it does, it will be in one of %d places."] = "Es posible que no aparezca. Si lo hace, estará en uno de %d lugares."
+	-- v1.60.36
+	L["Color"] = "Color"
+	L["Colors"] = "Colores"
+	L["Tint color"] = "Color del tinte"
+	L["explored"] = "explorado"
+	L["Click to show discovery areas."] = "Haz clic para mostrar las áreas de descubrimiento."
+	L["Show explored areas"] = "Mostrar áreas exploradas"
+	L["Areas to discover"] = "Áreas por descubrir"
+	L["Explored areas"] = "Áreas exploradas"
+	L["If checked, discovery areas you have already explored will be shown too, with a green tint and their numbers in grey.|n|nIf unchecked, only areas you still need to discover will be shown."] = "Si está seleccionado, también se mostrarán las áreas de descubrimiento que ya has explorado, con un tinte verde y sus números en gris.|n|nSi está desmarcado, solo se mostrarán las áreas que aún te quedan por descubrir."
+	L["If checked, a button will be added to the map which lets you show discovery areas.|n|nStepping inside a discovery area will discover that area and remove the fog of war from that part of the map.  So if you want to fully explore a zone, just go to each of the discovery areas.|n|nBy default, only areas you still need to discover are shown.  You can change this in the configuration panel."] = "Si está seleccionado, se añadirá un botón al mapa que te permite mostrar las áreas de descubrimiento.|n|nAl entrar en un área de descubrimiento, descubrirás esa área y se eliminará la niebla de guerra de esa parte del mapa.  Así que, si quieres explorar por completo una zona, solo tienes que ir a cada una de las áreas de descubrimiento.|n|nDe forma predeterminada, solo se muestran las áreas que aún tienes que descubrir.  Puedes cambiar esto en el panel de configuración."
 end
 
 ----------------------------------------------------------------------
