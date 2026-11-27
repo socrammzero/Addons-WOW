@@ -395,8 +395,14 @@ function HealBot_Tooltip_SpellHealAmount(spellId)
         local amount=string.match(lDesc, "absorb%a* (%d[%d,%.,]*)") or string.match(desc, "(%d[%d,%.,]*) damage") or string.match(lDesc, "(%d[%d,%.,]*) p%. de daño")
         if amount then return amount.." absorción  " end
     elseif string.find(lDesc, "heal[^t]") or string.find(lDesc, "heal$") or string.find(lDesc, "sana") or string.find(lDesc, "restaura") then
-        local minHeal, maxHeal=string.match(desc, "(%d[%d,%.,]*) to (%d[%d,%.,]*)") or string.match(lDesc, "(%d[%d,%.,]*) a (%d[%d,%.,]*)")
+        local minHeal, maxHeal=string.match(desc, "(%d[%d,%.,]*) to (%d[%d,%.,]*)") or string.match(desc, "(%d[%d,%.,]*) a (%d[%d,%.,]*)")
         if minHeal then return minHeal.."-"..maxHeal.." sanación  " end
+        -- Penance: "X healing to an ally instantly and every 1 sec for 2 sec" is 3 bolts of X, not a heal for 2.
+        local each, every, over=string.match(desc, "(%d[%d,%.,]*) healing to an ally instantly and every (%d+) sec for (%d+) sec")
+        if not each then
+            each, every, over=string.match(lDesc, "(%d[%d,%.,]*) p%. de salud al instante y cada (%d+) s durante (%d+) s")
+        end
+        if each then return each.." x"..(math.floor(tonumber(over)/tonumber(every))+1).." sanación  " end
         local amount=string.match(desc, "for (%d[%d,%.,]*)") or string.match(desc, "of (%d[%d,%.,]*) damage") or string.match(lDesc, "(%d[%d,%.,]*) p%. de salud")
         if amount then return amount.." sanación  " end
     end

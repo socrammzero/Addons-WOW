@@ -2,77 +2,46 @@
 
 <img src="https://raw.githubusercontent.com/svengabr/ForeverLootSparkles/main/media/logo.png" alt="ForeverLootSparkles logo" width="128">
 
-A small addon for **World of Warcraft: Forever** that keeps the game's loot sparkle on quest items switched on, so you never walk past them.
+Keeps the loot sparkle on quest items switched on in **World of Warcraft: Forever**, so you don't walk past them.
 
-Graphics presets switch the loot sparkle off. The addon switches it back on at login, and again about a second after any graphics change resets it. Your outline mode, and with it the Self Highlight outline around your character, is left as you set it. During combat it waits until the fight is over.
-
-No slash commands, nothing to set up.
+Graphics presets turn the sparkle off. This addon turns it back on at login and whenever a graphics change resets it. There is nothing to set up.
 
 ![Forever Loot Sparkles](https://raw.githubusercontent.com/svengabr/ForeverLootSparkles/main/media/gallery/01-overview.jpg)
 
 ![Survives graphics presets](https://raw.githubusercontent.com/svengabr/ForeverLootSparkles/main/media/gallery/02-presets.jpg)
 
-## Options
+## Want more sparkles?
 
-Open **Esc > Options > AddOns > Forever Loot Sparkles**.
+This addon only does quest items. For herbs, ore and other objects, use one of these:
 
-| Checkbox | Default | What it does |
-| --- | --- | --- |
-| Show quest item sparkles | on | Keeps the loot sparkle on. |
+| Addon | What it adds |
+| --- | --- |
+| [Forever Loot Sparkles : Herbs & Ores](https://www.curseforge.com/wow/addons/forever-loot-sparkles-herbs-ores) by N3zr0k | Sparkles on herbs, ore veins, quest objects and corpses with loot, each in a color you pick. Needs this addon installed. |
+| [Lueur](https://www.curseforge.com/wow/addons/lueur) | Lights up ore veins, herbs, chests and quest objects as you get close. Ten effects, sparkles and a light beam among them. |
 
-Switching it on works at once. Switching it off only takes effect after **restarting the game** (`/reload` is not enough). A reminder appears in chat.
-
-## Install
-
-1. Download the latest release zip, or install it with the CurseForge app.
-2. Extract it so you have `World of Warcraft\_forever_\Interface\AddOns\ForeverLootSparkles`.
-3. Restart the game or type `/reload`.
-
-## Where did the herb, ore and corpse sparkles go?
-
-Versions 1.2.0 to 1.3.1 also made ore veins, herbs, corpses with loot and quest objects sparkle. That relied on Blizzard's soft targeting, and it caused trouble: friendly spells cast without a target landed on someone nearby instead of on you, dead mobs showed an empty nameplate, and interact icons appeared above objects. Version 2.0.0 removes all of it.
-
-**Looking for herb and ore sparkles?** Try [Lueur](https://www.curseforge.com/wow/addons/lueur). It lights up ore veins, herbs, chests and quest objects as you approach them, with ten effects to choose from (sparkles and a light beam among them).
-
-On the first login after updating, the addon puts the soft targeting settings it changed back to what you had before: **Enable Interact Key**, the interact icons on objects, the interact range and the soft target nameplate. If you changed one of them yourself in the meantime, yours stays.
-
-If you still see an icon above objects or friendly spells still don't land on you, check these yourself:
-
-- **Enable Interact Key** in the game's Options: switch it off, or type `/console SoftTargetInteract 0`.
-- **Options > Accessibility > Interact Key Icons**: pick "Default".
+Versions 1.2.0 to 1.3.1 had herb and ore sparkles built in. They broke self-cast and left empty nameplates on dead mobs, so 2.0.0 removed them and put your interact key settings back.
 
 ## Turning it off again
 
-The easiest way is the checkbox under Options (see above). Untick it, restart the game, then disable the addon.
+Untick the checkbox under **Esc > Options > AddOns > Forever Loot Sparkles**, restart the game (`/reload` is not enough), then remove the addon.
 
-Uninstalling or disabling the addon does **not** undo the setting, because WoW saves console variables in its own config file, not in the addon's folder. If you removed the addon while the sparkles were on, either pick a graphics preset again, or type:
+Removing the addon alone does not switch the sparkle off, because WoW saves the setting itself. If the addon is already gone, type this and restart the game:
 
 ```
 /console outlineModeShowLootEffectWhenDisabled 0
 ```
 
-Then restart the game (`/reload` is not enough).
+## Good to know
 
-Deleting the `WTF` or `Interface` folder may not help either: WoW keeps a copy of many settings on Blizzard's servers and brings them back at the next login. The command above changes that copy too.
+- The game shows either the sparkle or the outline on quest items, never both.
+- The game decides which objects sparkle. Addons can't pick.
+- Quest givers sparkle too. The game uses one setting for both, so there is no way to keep the sparkle on quest items and drop it on NPCs.
 
-## FAQ
+## About me
 
-**Can I have the sparkle and the outline at the same time?**
-No. The game has one switch for this: the loot sparkle replaces the outline on quest items. This addon only keeps the game's own effect on; for other effects, such as a light beam on nearby objects, see [Lueur](https://www.curseforge.com/wow/addons/lueur).
+I'm Sven. I've been a software developer for over 20 years, and I write and maintain my World of Warcraft addons in my free time. They are free and open source, and they will stay that way.
 
-**Quest givers or other NPCs sparkle too.**
-Since 2.0.0 the only sparkle left is the game's own loot sparkle, which the addon keeps switched on. The game decides which objects get it; addons can't pick.
-
-**I see 2 or 3 minimap icons for one herb.**
-That doesn't come from this addon, which never touches the minimap. Try with only this addon enabled; if it still happens, it is the game or another addon.
-
-## What it sets
-
-| Console variable | Value |
-| --- | --- |
-| `outlineModeShowLootEffectWhenDisabled` | 1 |
-
-Versions up to 1.3.0 also switched the outline mode off. If you want it back, pick it under Options > Graphics (Outline Mode), or type `/console graphicsOutlineMode 2`.
+Found a bug or have an idea? Open an [issue](https://github.com/svengabr/ForeverLootSparkles/issues) or send me a DM on [CurseForge](https://www.curseforge.com/members/conoar).
 
 ## Support
 

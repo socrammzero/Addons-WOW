@@ -6,10 +6,11 @@
 ## Notes-esES: Muestra siempre el efecto de destello en los objetos de misión que se pueden despojar. Vuelve a activar el destello de botín al iniciar sesión y cada vez que un cambio gráfico lo restablece. Opciones en Opciones > Accesorios.
 ## Notes-esMX: Muestra siempre el efecto de destello en los objetos de misión que se pueden despojar. Vuelve a activar el destello de botín al iniciar sesión y cada vez que un cambio gráfico lo restablece. Opciones en Opciones > Accesorios.
 ## Author: Ashtar Senior
-## Version: v2.0.0
+## Version: v2.1.0
 ## IconTexture: Interface\AddOns\ForeverLootSparkles\Icon
 ## SavedVariables: ForeverLootSparklesDB
 ## X-License: GPL-3.0-or-later
 ## X-Curse-Project-ID: 1729017
 
 ForeverLootSparkles.lua
+CreatorTooltip.lua

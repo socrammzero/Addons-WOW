@@ -7,7 +7,7 @@
 ## Notes-esES: Calidad de vida y mejoras para World of Warcraft.
 ## Notes-esMX: Calidad de vida y mejoras para World of Warcraft.
 
-## Version: 1.60.37
+## Version: 1.60.38
 ## Author: Leatrix
 ## SavedVariables: LeaPlusDB
 ## LoadSavedVariablesFirst: true
@@ -15,7 +15,7 @@
 ## AddonCompartmentFunc:LeaPlusGlobalMiniBtnClickFunc
 ## IconTexture: Interface\HELPFRAME\ReportLagIcon-Movement
 ## X-Curse-Project-ID: 94855
-## OptionalDeps: ElvUI
+## OptionalDeps: ElvUI, EasyFrames, Glass, EllesmereUI, EllesmereUIChat, EllesmereUIMinimap
 
 ## Title-zhCN: Leatrix Plus [|cffeda55f功能百宝箱|r]
 ## Title-zhTW: Leatrix Plus [|cffeda55f功能百寶箱|r]

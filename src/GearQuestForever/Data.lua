@@ -3,39 +3,8 @@ local L = GQ.L
 
 GQ.Data = GQ.Data or {}
 
--- A few Forever pins that stay in the hunt beside the scored lists.
--- Paladin and warrior levels 1-9 come from the scorer, same as the other classes.
-
-local SPEC_HOLY = { holy = true }
-local SPEC_SHADOW = { shadow = true }
-local HORDE = { Horde = true }
-local SHAMAN_CLASS = { SHAMAN = true }
-local SPEC_ELEMENTAL = { elemental = true }
-local SPEC_ENHANCEMENT = { enhancement = true }
-local SPEC_ENHANCEMENT_TANK = { enhancement_tank = true }
-local SPEC_ENHANCEMENT_ALL = { enhancement = true, enhancement_tank = true }
-local SPEC_RESTORATION = { restoration = true }
-local MAGE_CLASS = { MAGE = true }
-local SPEC_MAGE_ALL = { frost = true, fire = true, arcane = true }
-local SPEC_FROST = { frost = true }
-local SPEC_FIRE = { fire = true }
-local SPEC_ARCANE = { arcane = true }
-local WARLOCK_CLASS = { WARLOCK = true }
-local SPEC_WARLOCK_ALL = { affliction = true, demonology = true, destruction = true }
-local SPEC_AFF_DEMO = { affliction = true, demonology = true }
-local SPEC_DESTRUCTION = { destruction = true }
-local DRUID_CLASS = { DRUID = true }
-local SPEC_DRUID_ALL = { bear = true, feral = true, balance = true, restoration = true }
-local SPEC_BEAR_BALANCE = { bear = true, balance = true }
-local SPEC_BALANCE = { balance = true }
-local SPEC_DRUID_RESTO = { restoration = true }
-local SPEC_BAL_RESTO = { balance = true, restoration = true }
-local ROGUE_CLASS = { ROGUE = true }
-local PRIEST_CLASS = { PRIEST = true }
-local SPEC_DISC = { discipline = true }
-local SPEC_HOLY_DISC = { holy = true, discipline = true }
-local HUNTER_CLASS = { HUNTER = true }
-local SPEC_HUNTER_ALL = { beast_mastery = true, marksmanship = true, survival = true }
+-- Hunt rows live in the class addons. The old Horde starter pins
+-- (foreverDelta) duplicated items the scorer already emits.
 
 -- Second ring-slot milestone: level 10 band adds more Finger upgrades.
 GQ.Data.RING_SLOT_2_MILESTONE_LEVEL = 10
@@ -66,993 +35,7 @@ local PROFESSION_ITEM_NAMES = {
     [254009] = "Golden Slippers",
     [254007] = "Black Slippers",
 }
-
-GQ.Data.entries = {
-    -- Forever phase-4 deltas (Horde shaman). Seen in the beta notebook with
-    -- item IDs + tooltips. foreverDelta keeps them in the hunt across generated
-    -- per-level bands; Compare still takes the top 3 by pipelineScore.
-    {
-        id = "forever_horde_shaman_ranged_windcarved_effigy",
-        itemId = 263412,
-        slot = "Ranged",
-        minLevel = 1,
-        maxLevel = 51,
-        classes = SHAMAN_CLASS,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 0.5,
-        sourceType = "quest_reward",
-        instructions = "Quest reward in Shen'dar Village on Zephras Isle. Shaman totem: Lightning Bolt costs 5 less mana. Fills the relic slot until Totem of Rage (52).",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_shaman_waist_skychain_belt",
-        itemId = 257272,
-        slot = "Waist",
-        minLevel = 1,
-        maxLevel = 9,
-        classes = SHAMAN_CLASS,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 0.38,
-        sourceType = "quest_reward",
-        instructions = "Quest reward in Thendal Village on Zephras Isle. Mail waist, 38 armor — more armor than the Classic grey/white belts in this band.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_shaman_feet_thendal_ranger_shoes",
-        itemId = 257257,
-        slot = "Feet",
-        minLevel = 1,
-        maxLevel = 9,
-        classes = SHAMAN_CLASS,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 0.46,
-        sourceType = "quest_reward",
-        instructions = "Quest reward in Thendal Village on Zephras Isle. Mail feet, 46 armor — beats the Classic 1–9 leather greys on armor alone.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_shaman_legs_highlands_mail",
-        itemId = 263423,
-        slot = "Legs",
-        minLevel = 1,
-        maxLevel = 4,
-        classes = SHAMAN_CLASS,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 0.71,
-        sourceType = "quest_reward",
-        instructions = "Quest reward in Shen'dar Village on Zephras Isle. Mail legs, 71 armor. Burnt Leather Breeches take over at 5.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_shaman_ele_waist_arcanist_sash",
-        itemId = 253885,
-        slot = "Waist",
-        minLevel = 10,
-        maxLevel = 19,
-        classes = SHAMAN_CLASS,
-        specs = SPEC_ELEMENTAL,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 5.74,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Novice Arcanist's Sash (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 8 Bolt of Linen Cloth, 2 Fine Thread, 2 Minor Mana Potion. +3 Intellect, +3 Stamina, +4 spell power. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_shaman_ele_waist_ardent_sash",
-        itemId = 253887,
-        slot = "Waist",
-        minLevel = 10,
-        maxLevel = 17,
-        classes = SHAMAN_CLASS,
-        specs = SPEC_ELEMENTAL,
-        factions = HORDE,
-        curatedRank = 2,
-        foreverDelta = true,
-        pipelineScore = 3.69,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Novice Ardent's Sash (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 12 Bolt of Linen Cloth, 2 Fine Thread, 2 Minor Healing Potion. +3 Intellect, +3 Spirit, +6 healing / +2 spell damage. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_shaman_resto_waist_ardent_sash",
-        itemId = 253887,
-        slot = "Waist",
-        minLevel = 10,
-        maxLevel = 35,
-        classes = SHAMAN_CLASS,
-        specs = SPEC_RESTORATION,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 9.39,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Novice Ardent's Sash (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 12 Bolt of Linen Cloth, 2 Fine Thread, 2 Minor Healing Potion. +3 Intellect, +3 Spirit, +6 healing / +2 spell damage. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_shaman_resto_waist_arcanist_sash",
-        itemId = 253885,
-        slot = "Waist",
-        minLevel = 10,
-        maxLevel = 17,
-        classes = SHAMAN_CLASS,
-        specs = SPEC_RESTORATION,
-        factions = HORDE,
-        curatedRank = 2,
-        foreverDelta = true,
-        pipelineScore = 3.24,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Novice Arcanist's Sash (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 8 Bolt of Linen Cloth, 2 Fine Thread, 2 Minor Mana Potion. +3 Intellect, +3 Stamina, +4 spell power. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_shaman_ele_feet_strange_copper",
-        itemId = 250621,
-        slot = "Feet",
-        minLevel = 10,
-        maxLevel = 26,
-        classes = SHAMAN_CLASS,
-        specs = SPEC_ELEMENTAL,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 5.95,
-        sourceType = "profession",
-        profession = "Blacksmithing",
-        instructions = "Craft Strange Copper Boots (Blacksmithing). Recipe in Shen'dar Village, Zephras Isle. 2 Copper Bar, 2 Light Leather. +4 Stamina, +5 spell power. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_shaman_ele_feet_glowing_copper",
-        itemId = 250482,
-        slot = "Feet",
-        minLevel = 10,
-        maxLevel = 26,
-        classes = SHAMAN_CLASS,
-        specs = SPEC_ELEMENTAL,
-        factions = HORDE,
-        curatedRank = 2,
-        foreverDelta = true,
-        pipelineScore = 5.35,
-        sourceType = "profession",
-        profession = "Blacksmithing",
-        instructions = "Craft Glowing Copper Boots (Blacksmithing). Recipe in Shen'dar Village, Zephras Isle. 2 Copper Bar, 2 Light Leather. +4 Intellect, +9 healing / +3 spell damage. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_shaman_resto_feet_glowing_copper",
-        itemId = 250482,
-        slot = "Feet",
-        minLevel = 10,
-        maxLevel = 44,
-        classes = SHAMAN_CLASS,
-        specs = SPEC_RESTORATION,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 12.65,
-        sourceType = "profession",
-        profession = "Blacksmithing",
-        instructions = "Craft Glowing Copper Boots (Blacksmithing). Recipe in Shen'dar Village, Zephras Isle. 2 Copper Bar, 2 Light Leather. +4 Intellect, +9 healing / +3 spell damage. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_shaman_resto_feet_strange_copper",
-        itemId = 250621,
-        slot = "Feet",
-        minLevel = 10,
-        maxLevel = 13,
-        classes = SHAMAN_CLASS,
-        specs = SPEC_RESTORATION,
-        factions = HORDE,
-        curatedRank = 2,
-        foreverDelta = true,
-        pipelineScore = 2.45,
-        sourceType = "profession",
-        profession = "Blacksmithing",
-        instructions = "Craft Strange Copper Boots (Blacksmithing). Recipe in Shen'dar Village, Zephras Isle. 2 Copper Bar, 2 Light Leather. +4 Stamina, +5 spell power. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_shaman_enh_feet_gemmed_copper",
-        itemId = 250620,
-        slot = "Feet",
-        minLevel = 10,
-        maxLevel = 14,
-        classes = SHAMAN_CLASS,
-        specs = SPEC_ENHANCEMENT_ALL,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 4.15,
-        sourceType = "profession",
-        profession = "Blacksmithing",
-        instructions = "Craft Gemmed Copper Boots (Blacksmithing). Recipe in Shen'dar Village, Zephras Isle. 2 Copper Bar, 2 Malachite, 4 Light Leather. +4 Strength, +4 Stamina. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_shaman_enh_feet_strange_copper",
-        itemId = 250621,
-        slot = "Feet",
-        minLevel = 10,
-        maxLevel = 10,
-        classes = SHAMAN_CLASS,
-        specs = SPEC_ENHANCEMENT,
-        factions = HORDE,
-        curatedRank = 2,
-        foreverDelta = true,
-        pipelineScore = 1.15,
-        sourceType = "profession",
-        profession = "Blacksmithing",
-        instructions = "Craft Strange Copper Boots (Blacksmithing). Recipe in Shen'dar Village, Zephras Isle. 2 Copper Bar, 2 Light Leather. +4 Stamina, +5 spell power. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-
-    -- Forever phase-4 deltas (Horde mage). Cloth only. Mail copper boots
-    -- and armor-only Skyborne whites do not beat the Classic cloth list.
-    {
-        id = "forever_horde_mage_waist_arcanist_sash",
-        itemId = 253885,
-        slot = "Waist",
-        minLevel = 10,
-        maxLevel = 19,
-        classes = MAGE_CLASS,
-        specs = SPEC_MAGE_ALL,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 5.72,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Novice Arcanist's Sash (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 8 Bolt of Linen Cloth, 2 Fine Thread, 2 Minor Mana Potion. +3 Intellect, +3 Stamina, +4 spell power. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_mage_waist_ardent_sash",
-        itemId = 253887,
-        slot = "Waist",
-        minLevel = 10,
-        maxLevel = 17,
-        classes = MAGE_CLASS,
-        specs = SPEC_MAGE_ALL,
-        factions = HORDE,
-        curatedRank = 2,
-        foreverDelta = true,
-        pipelineScore = 3.72,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Novice Ardent's Sash (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 12 Bolt of Linen Cloth, 2 Fine Thread, 2 Minor Healing Potion. +3 Intellect, +3 Spirit, +6 healing / +2 spell damage. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_mage_frost_feet_frothing",
-        itemId = 254003,
-        slot = "Feet",
-        minLevel = 30,
-        maxLevel = 44,
-        classes = MAGE_CLASS,
-        specs = SPEC_FROST,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 16.25,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Frothing Slippers (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 8 Bolt of Mageweave, 4 Heavy Silken Thread, 2 Magenta Dye, 2 Cerulean Dye. +7 Intellect, +6 Stamina, +4 Spirit, +13 Frost damage. Requires level 30.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_mage_arcane_feet_frothing",
-        itemId = 254003,
-        slot = "Feet",
-        minLevel = 30,
-        maxLevel = 37,
-        classes = MAGE_CLASS,
-        specs = SPEC_ARCANE,
-        factions = HORDE,
-        curatedRank = 3,
-        foreverDelta = true,
-        pipelineScore = 9.19,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Frothing Slippers (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 8 Bolt of Mageweave, 4 Heavy Silken Thread, 2 Magenta Dye, 2 Cerulean Dye. +13 Frost damage also scores for Arcane. Requires level 30.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_mage_fire_feet_fiery",
-        itemId = 254005,
-        slot = "Feet",
-        minLevel = 30,
-        maxLevel = 43,
-        classes = MAGE_CLASS,
-        specs = SPEC_FIRE,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 16.25,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Fiery Slippers (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 8 Bolt of Mageweave, 4 Heavy Silken Thread, 2 Magenta Dye, 2 Cerulean Dye. +7 Intellect, +6 Stamina, +4 Spirit, +13 Fire damage. Requires level 30.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_mage_feet_gilded",
-        itemId = 254001,
-        slot = "Feet",
-        minLevel = 30,
-        maxLevel = 39,
-        classes = MAGE_CLASS,
-        specs = SPEC_MAGE_ALL,
-        factions = HORDE,
-        curatedRank = 2,
-        foreverDelta = true,
-        pipelineScore = 11.29,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Gilded Slippers (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 8 Bolt of Mageweave, 4 Heavy Silken Thread, 2 Magenta Dye, 2 Cerulean Dye. +7 Intellect, +6 Stamina, +4 Spirit, +7 spell power. Requires level 30.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_mage_arcane_feet_golden",
-        itemId = 254009,
-        slot = "Feet",
-        minLevel = 30,
-        maxLevel = 39,
-        classes = MAGE_CLASS,
-        specs = SPEC_ARCANE,
-        factions = HORDE,
-        curatedRank = 2,
-        foreverDelta = true,
-        pipelineScore = 11.14,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Golden Slippers (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 8 Bolt of Mageweave, 4 Heavy Silken Thread, 2 Magenta Dye, 2 Cerulean Dye. +7 Intellect, +6 Stamina, +4 Spirit, +13 Arcane damage. Requires level 30.",
-        zone = "Zephras Isle",
-    },
-
-    -- Forever phase-4 deltas (Horde warlock). Cloth only; 1-9 has no notebook winner.
-    {
-        id = "forever_horde_warlock_waist_arcanist_sash",
-        itemId = 253885,
-        slot = "Waist",
-        minLevel = 10,
-        maxLevel = 19,
-        classes = WARLOCK_CLASS,
-        specs = SPEC_WARLOCK_ALL,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 5.81,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Novice Arcanist's Sash (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 8 Bolt of Linen Cloth, 2 Fine Thread, 2 Minor Mana Potion. +3 Intellect, +3 Stamina, +4 spell power. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_warlock_waist_ardent_sash",
-        itemId = 253887,
-        slot = "Waist",
-        minLevel = 10,
-        maxLevel = 17,
-        classes = WARLOCK_CLASS,
-        specs = SPEC_WARLOCK_ALL,
-        factions = HORDE,
-        curatedRank = 2,
-        foreverDelta = true,
-        pipelineScore = 3.72,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Novice Ardent's Sash (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 12 Bolt of Linen Cloth, 2 Fine Thread, 2 Minor Healing Potion. +3 Intellect, +3 Spirit, +6 healing / +2 spell damage. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_warlock_shadow_feet_black",
-        itemId = 254007,
-        slot = "Feet",
-        minLevel = 30,
-        maxLevel = 44,
-        classes = WARLOCK_CLASS,
-        specs = SPEC_AFF_DEMO,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 16.18,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Black Slippers (Tailoring). Recipe in Shen'dar Village, Zephras Isle. +7 Intellect, +6 Stamina, +4 Spirit, +13 Shadow damage. Requires level 30.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_warlock_dest_feet_black",
-        itemId = 254007,
-        slot = "Feet",
-        minLevel = 30,
-        maxLevel = 39,
-        classes = WARLOCK_CLASS,
-        specs = SPEC_DESTRUCTION,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 12.42,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Black Slippers (Tailoring). Recipe in Shen'dar Village, Zephras Isle. +7 Intellect, +6 Stamina, +4 Spirit, +13 Shadow damage. Requires level 30.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_warlock_feet_gilded",
-        itemId = 254001,
-        slot = "Feet",
-        minLevel = 30,
-        maxLevel = 39,
-        classes = WARLOCK_CLASS,
-        specs = SPEC_WARLOCK_ALL,
-        factions = HORDE,
-        curatedRank = 2,
-        foreverDelta = true,
-        pipelineScore = 11.62,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Gilded Slippers (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 8 Bolt of Mageweave, 4 Heavy Silken Thread, 2 Magenta Dye, 2 Cerulean Dye. +7 Intellect, +6 Stamina, +4 Spirit, +7 spell power. Requires level 30.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_warlock_dest_feet_fiery",
-        itemId = 254005,
-        slot = "Feet",
-        minLevel = 30,
-        maxLevel = 37,
-        classes = WARLOCK_CLASS,
-        specs = SPEC_DESTRUCTION,
-        factions = HORDE,
-        curatedRank = 3,
-        foreverDelta = true,
-        pipelineScore = 9.17,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Fiery Slippers (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 8 Bolt of Mageweave, 4 Heavy Silken Thread, 2 Magenta Dye, 2 Cerulean Dye. +13 Fire damage is the Destruction off-school. Requires level 30.",
-        zone = "Zephras Isle",
-    },
-
-    -- Forever phase-4 deltas (Horde druid). Idol fills an empty relic slot.
-    -- Cloth rares are Balance/Restoration only; feral/bear keep leather.
-    {
-        id = "forever_horde_druid_ranged_windcharged_leaf",
-        itemId = 263411,
-        slot = "Ranged",
-        minLevel = 1,
-        maxLevel = 51,
-        classes = DRUID_CLASS,
-        specs = SPEC_DRUID_ALL,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 0.5,
-        sourceType = "quest_reward",
-        instructions = "Quest reward in Shen'dar Village on Zephras Isle. Druid idol: shapeshifting costs 40 less mana. Fills the relic slot until the Classic idols (52+).",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_druid_ranged_windcharged_leaf_late_casters",
-        itemId = 263411,
-        slot = "Ranged",
-        minLevel = 52,
-        maxLevel = 59,
-        classes = DRUID_CLASS,
-        specs = SPEC_BEAR_BALANCE,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 0.5,
-        sourceType = "quest_reward",
-        instructions = "Quest reward in Shen'dar Village on Zephras Isle. Druid idol: shapeshifting costs 40 less mana. Bear and Balance have no Classic idol until 60.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_druid_ranged_windcharged_leaf_late_resto",
-        itemId = 263411,
-        slot = "Ranged",
-        minLevel = 52,
-        maxLevel = 56,
-        classes = DRUID_CLASS,
-        specs = SPEC_DRUID_RESTO,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 0.5,
-        sourceType = "quest_reward",
-        instructions = "Quest reward in Shen'dar Village on Zephras Isle. Druid idol: shapeshifting costs 40 less mana. Restoration's first Classic idol is 57.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_druid_balance_waist_arcanist_sash",
-        itemId = 253885,
-        slot = "Waist",
-        minLevel = 10,
-        maxLevel = 19,
-        classes = DRUID_CLASS,
-        specs = SPEC_BALANCE,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 5.46,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Novice Arcanist's Sash (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 8 Bolt of Linen Cloth, 2 Fine Thread, 2 Minor Mana Potion. +3 Intellect, +3 Stamina, +4 spell power. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_druid_resto_waist_arcanist_sash",
-        itemId = 253885,
-        slot = "Waist",
-        minLevel = 10,
-        maxLevel = 17,
-        classes = DRUID_CLASS,
-        specs = SPEC_DRUID_RESTO,
-        factions = HORDE,
-        curatedRank = 2,
-        foreverDelta = true,
-        pipelineScore = 3.10,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Novice Arcanist's Sash (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 8 Bolt of Linen Cloth, 2 Fine Thread, 2 Minor Mana Potion. +3 Intellect, +3 Stamina, +4 spell power. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_druid_resto_waist_ardent_sash",
-        itemId = 253887,
-        slot = "Waist",
-        minLevel = 10,
-        maxLevel = 35,
-        classes = DRUID_CLASS,
-        specs = SPEC_DRUID_RESTO,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 9.33,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Novice Ardent's Sash (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 12 Bolt of Linen Cloth, 2 Fine Thread, 2 Minor Healing Potion. +3 Intellect, +3 Spirit, +6 healing / +2 spell damage. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_druid_balance_waist_ardent_sash",
-        itemId = 253887,
-        slot = "Waist",
-        minLevel = 10,
-        maxLevel = 17,
-        classes = DRUID_CLASS,
-        specs = SPEC_BALANCE,
-        factions = HORDE,
-        curatedRank = 2,
-        foreverDelta = true,
-        pipelineScore = 3.50,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Novice Ardent's Sash (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 12 Bolt of Linen Cloth, 2 Fine Thread, 2 Minor Healing Potion. +3 Intellect, +3 Spirit, +6 healing / +2 spell damage. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_druid_resto_feet_gilded",
-        itemId = 254001,
-        slot = "Feet",
-        minLevel = 30,
-        maxLevel = 50,
-        classes = DRUID_CLASS,
-        specs = SPEC_DRUID_RESTO,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 27.61,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Gilded Slippers (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 8 Bolt of Mageweave, 4 Heavy Silken Thread, 2 Magenta Dye, 2 Cerulean Dye. +7 Intellect, +6 Stamina, +4 Spirit, +20 healing / +7 spell damage. Requires level 30.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_druid_balance_feet_gilded",
-        itemId = 254001,
-        slot = "Feet",
-        minLevel = 30,
-        maxLevel = 39,
-        classes = DRUID_CLASS,
-        specs = SPEC_BALANCE,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 10.72,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Gilded Slippers (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 8 Bolt of Mageweave, 4 Heavy Silken Thread, 2 Magenta Dye, 2 Cerulean Dye. +7 Intellect, +6 Stamina, +4 Spirit, +7 spell power. Requires level 30.",
-        zone = "Zephras Isle",
-    },
-
-    -- Forever phase-4 deltas (Horde rogue). Leather only; cloth/mail and
-    -- white 2.0-dps weapons lose to Early 1-9. No 10+ notebook winner.
-    {
-        id = "forever_horde_rogue_chest_bandits_jerkin",
-        itemId = 263421,
-        slot = "Chest",
-        minLevel = 1,
-        maxLevel = 2,
-        classes = ROGUE_CLASS,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 0.205,
-        sourceType = "quest_reward",
-        instructions = "Quest reward in Shen'dar Village on Zephras Isle. Leather chest, 41 armor — more than the Classic grey vests in this band.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_rogue_chest_bandits_jerkin_l3",
-        itemId = 263421,
-        slot = "Chest",
-        minLevel = 3,
-        maxLevel = 3,
-        classes = ROGUE_CLASS,
-        factions = HORDE,
-        curatedRank = 2,
-        foreverDelta = true,
-        pipelineScore = 0.205,
-        sourceType = "quest_reward",
-        instructions = "Quest reward in Shen'dar Village on Zephras Isle. Leather chest, 41 armor. Rank 2 at 3 behind Handstitched Leather Vest.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_rogue_wrist_vuldren_hide",
-        itemId = 257280,
-        slot = "Wrist",
-        minLevel = 1,
-        maxLevel = 2,
-        classes = ROGUE_CLASS,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 0.075,
-        sourceType = "quest_reward",
-        instructions = "Binds when picked up. Leather wrist, 15 armor — more than the Classic grey bracers in this band. Seen in Shen'dar Village on Zephras Isle.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_rogue_wrist_vuldren_hide_l3",
-        itemId = 257280,
-        slot = "Wrist",
-        minLevel = 3,
-        maxLevel = 3,
-        classes = ROGUE_CLASS,
-        factions = HORDE,
-        curatedRank = 3,
-        foreverDelta = true,
-        pipelineScore = 0.075,
-        sourceType = "quest_reward",
-        instructions = "Binds when picked up. Leather wrist, 15 armor. Rank 3 at 3 behind the first +stat bracers.",
-        zone = "Zephras Isle",
-    },
-
-    -- Forever phase-4 deltas (Horde priest). Cloth only; 1-9 has no notebook
-    -- winner (armor-only whites lose to the Classic cloth list). Radiant /
-    -- Fiery / Frothing / Golden slippers are the wrong school.
-    {
-        id = "forever_horde_priest_holy_waist_ardent_sash",
-        itemId = 253887,
-        slot = "Waist",
-        minLevel = 10,
-        maxLevel = 37,
-        classes = PRIEST_CLASS,
-        specs = SPEC_HOLY,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 10.27,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Novice Ardent's Sash (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 12 Bolt of Linen Cloth, 2 Fine Thread, 2 Minor Healing Potion. +3 Intellect, +3 Spirit, +6 healing / +2 spell damage. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_priest_disc_waist_ardent_sash",
-        itemId = 253887,
-        slot = "Waist",
-        minLevel = 10,
-        maxLevel = 43,
-        classes = PRIEST_CLASS,
-        specs = SPEC_DISC,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 10.06,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Novice Ardent's Sash (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 12 Bolt of Linen Cloth, 2 Fine Thread, 2 Minor Healing Potion. +3 Intellect, +3 Spirit, +6 healing / +2 spell damage. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_priest_heal_waist_arcanist_sash",
-        itemId = 253885,
-        slot = "Waist",
-        minLevel = 10,
-        maxLevel = 16,
-        classes = PRIEST_CLASS,
-        specs = SPEC_HOLY_DISC,
-        factions = HORDE,
-        curatedRank = 2,
-        foreverDelta = true,
-        pipelineScore = 3.16,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Novice Arcanist's Sash (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 8 Bolt of Linen Cloth, 2 Fine Thread, 2 Minor Mana Potion. +3 Intellect, +3 Stamina, +4 spell power. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_priest_shadow_waist_arcanist_sash",
-        itemId = 253885,
-        slot = "Waist",
-        minLevel = 10,
-        maxLevel = 19,
-        classes = PRIEST_CLASS,
-        specs = SPEC_SHADOW,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 5.57,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Novice Arcanist's Sash (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 8 Bolt of Linen Cloth, 2 Fine Thread, 2 Minor Mana Potion. +3 Intellect, +3 Stamina, +4 spell power. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_priest_shadow_waist_ardent_sash",
-        itemId = 253887,
-        slot = "Waist",
-        minLevel = 10,
-        maxLevel = 17,
-        classes = PRIEST_CLASS,
-        specs = SPEC_SHADOW,
-        factions = HORDE,
-        curatedRank = 2,
-        foreverDelta = true,
-        pipelineScore = 3.87,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Novice Ardent's Sash (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 12 Bolt of Linen Cloth, 2 Fine Thread, 2 Minor Healing Potion. +3 Intellect, +3 Spirit, +6 healing / +2 spell damage. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_priest_heal_feet_gilded",
-        itemId = 254001,
-        slot = "Feet",
-        minLevel = 30,
-        maxLevel = 50,
-        classes = PRIEST_CLASS,
-        specs = SPEC_HOLY_DISC,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 29.17,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Gilded Slippers (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 8 Bolt of Mageweave, 4 Heavy Silken Thread, 2 Magenta Dye, 2 Cerulean Dye. +7 Intellect, +6 Stamina, +4 Spirit, +20 healing / +7 spell damage. Requires level 30.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_priest_shadow_feet_black",
-        itemId = 254007,
-        slot = "Feet",
-        minLevel = 30,
-        maxLevel = 44,
-        classes = PRIEST_CLASS,
-        specs = SPEC_SHADOW,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 16.69,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Black Slippers (Tailoring). Recipe in Shen'dar Village, Zephras Isle. +7 Intellect, +6 Stamina, +4 Spirit, +13 Shadow damage. Requires level 30.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_priest_shadow_feet_gilded",
-        itemId = 254001,
-        slot = "Feet",
-        minLevel = 30,
-        maxLevel = 39,
-        classes = PRIEST_CLASS,
-        specs = SPEC_SHADOW,
-        factions = HORDE,
-        curatedRank = 2,
-        foreverDelta = true,
-        pipelineScore = 11.34,
-        sourceType = "profession",
-        profession = "Tailoring",
-        instructions = "Craft Gilded Slippers (Tailoring). Recipe in Shen'dar Village, Zephras Isle. 8 Bolt of Mageweave, 4 Heavy Silken Thread, 2 Magenta Dye, 2 Cerulean Dye. +7 Intellect, +6 Stamina, +4 Spirit, +7 spell power. Requires level 30.",
-        zone = "Zephras Isle",
-    },
-
-    -- Forever phase-4 deltas (Horde hunter). Mail whites win 1–9 on armor;
-    -- leather Jerkin/bracers still beat the grey pile. Ranged/melee whites
-    -- lose to Classic bows and 2H. No caster sash. Copper boots win at 10.
-    {
-        id = "forever_horde_hunter_waist_skychain_belt",
-        itemId = 257272,
-        slot = "Waist",
-        minLevel = 1,
-        maxLevel = 9,
-        classes = HUNTER_CLASS,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 0.19,
-        sourceType = "quest_reward",
-        instructions = "Quest reward in Thendal Village on Zephras Isle. Mail waist, 38 armor — more armor than the Classic grey/white belts in this band.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_hunter_feet_thendal_ranger_shoes",
-        itemId = 257257,
-        slot = "Feet",
-        minLevel = 1,
-        maxLevel = 9,
-        classes = HUNTER_CLASS,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 0.23,
-        sourceType = "quest_reward",
-        instructions = "Quest reward in Thendal Village on Zephras Isle. Mail feet, 46 armor — beats the Classic 1–9 leather greys on armor alone.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_hunter_legs_highlands_mail",
-        itemId = 263423,
-        slot = "Legs",
-        minLevel = 1,
-        maxLevel = 4,
-        classes = HUNTER_CLASS,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 0.355,
-        sourceType = "quest_reward",
-        instructions = "Quest reward in Shen'dar Village on Zephras Isle. Mail legs, 71 armor. Burnt Leather Breeches take over at 5.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_hunter_chest_watchers_mail",
-        itemId = 263410,
-        slot = "Chest",
-        minLevel = 1,
-        maxLevel = 4,
-        classes = HUNTER_CLASS,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 0.335,
-        sourceType = "quest_reward",
-        instructions = "Quest reward in Thendal Village on Zephras Isle. Mail chest, 67 armor. +stat leather vests take over at 5.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_hunter_chest_bandits_jerkin",
-        itemId = 263421,
-        slot = "Chest",
-        minLevel = 1,
-        maxLevel = 2,
-        classes = HUNTER_CLASS,
-        factions = HORDE,
-        curatedRank = 2,
-        foreverDelta = true,
-        pipelineScore = 0.199,
-        sourceType = "quest_reward",
-        instructions = "Quest reward in Shen'dar Village on Zephras Isle. Leather chest, 41 armor. Rank 2 behind Watcher's Mail Chest.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_hunter_wrist_vuldren_hide",
-        itemId = 257280,
-        slot = "Wrist",
-        minLevel = 1,
-        maxLevel = 2,
-        classes = HUNTER_CLASS,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 0.073,
-        sourceType = "quest_reward",
-        instructions = "Binds when picked up. Leather wrist, 15 armor — more than the Classic grey bracers in this band. Seen in Shen'dar Village on Zephras Isle.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_hunter_wrist_vuldren_hide_l3",
-        itemId = 257280,
-        slot = "Wrist",
-        minLevel = 3,
-        maxLevel = 3,
-        classes = HUNTER_CLASS,
-        factions = HORDE,
-        curatedRank = 3,
-        foreverDelta = true,
-        pipelineScore = 0.073,
-        sourceType = "quest_reward",
-        instructions = "Binds when picked up. Leather wrist, 15 armor. Rank 3 at 3 behind the first +stat bracers.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_hunter_feet_gemmed_copper",
-        itemId = 250620,
-        slot = "Feet",
-        minLevel = 10,
-        maxLevel = 10,
-        classes = HUNTER_CLASS,
-        specs = SPEC_HUNTER_ALL,
-        factions = HORDE,
-        curatedRank = 1,
-        foreverDelta = true,
-        pipelineScore = 1.145,
-        sourceType = "profession",
-        profession = "Blacksmithing",
-        instructions = "Craft Gemmed Copper Boots (Blacksmithing). Recipe in Shen'dar Village, Zephras Isle. 2 Copper Bar, 2 Malachite, 4 Light Leather. +4 Strength, +4 Stamina, 109 armor. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_hunter_feet_glowing_copper",
-        itemId = 250482,
-        slot = "Feet",
-        minLevel = 10,
-        maxLevel = 10,
-        classes = HUNTER_CLASS,
-        specs = SPEC_HUNTER_ALL,
-        factions = HORDE,
-        curatedRank = 2,
-        foreverDelta = true,
-        pipelineScore = 1.145,
-        sourceType = "profession",
-        profession = "Blacksmithing",
-        instructions = "Craft Glowing Copper Boots (Blacksmithing). Recipe in Shen'dar Village, Zephras Isle. 2 Copper Bar, 2 Light Leather. +4 Intellect, 109 armor. Requires level 10.",
-        zone = "Zephras Isle",
-    },
-    {
-        id = "forever_horde_hunter_feet_gemmed_copper_l11",
-        itemId = 250620,
-        slot = "Feet",
-        minLevel = 11,
-        maxLevel = 12,
-        classes = HUNTER_CLASS,
-        specs = SPEC_HUNTER_ALL,
-        factions = HORDE,
-        curatedRank = 3,
-        foreverDelta = true,
-        pipelineScore = 1.145,
-        sourceType = "profession",
-        profession = "Blacksmithing",
-        instructions = "Craft Gemmed Copper Boots (Blacksmithing). Recipe in Shen'dar Village, Zephras Isle. 2 Copper Bar, 2 Malachite, 4 Light Leather. +4 Strength, +4 Stamina, 109 armor. Rank 3 at 11–12 behind Agility-suffix boots.",
-        zone = "Zephras Isle",
-    },
-
-    -- Forever phase-4 deltas (Horde paladin). Mail whites are close on the
-    -- 0.02 armor weight. No Forever libram in the notebook (empty relic until
-    -- Classic librams). Holy takes cloth sashes / Gilded; ret/prot take copper boots.
-                                                        
-    -- Forever phase-4 deltas (Horde warrior). Mail whites on the 0.03 armor
-    -- weight. Gemmed Copper Boots for all specs; prot also keeps Strange.
-    -- Cloth sashes and white weapons lose. No relic slot.
-                                    
-}
+GQ.Data.entries = {}
 
 local SLOT_TO_INVENTORY = {
     Head = 1,
@@ -2823,6 +1806,17 @@ GQ.Data.RUNE_BROKER_INSTRUCTIONS = {
         .. "and in Orgrimmar, Thunder Bluff, Undercity, Durotar, Mulgore, and Tirisfal Glades.",
 }
 
+-- Capitals only. A both-faction quest can start in the Barrens or Elwynn.
+-- A pin inside the other faction's city still stays off that side.
+GQ.Data.FACTION_CITY_DENY = {
+    Alliance = {
+        ["Orgrimmar"] = true, ["Thunder Bluff"] = true, ["Undercity"] = true,
+    },
+    Horde = {
+        ["Stormwind City"] = true, ["Ironforge"] = true, ["Darnassus"] = true,
+    },
+}
+
 -- One-faction maps (mirrors pipeline ALLIANCE_MAPS / HORDE_MAPS). A pin in the
 -- other faction's city is never shown, even when the spot was tagged wrong.
 GQ.Data.FACTION_ZONE_DENY = {
@@ -2842,9 +1836,13 @@ GQ.Data.FACTION_ZONE_DENY = {
 
 -- A dungeon door, a boss, a rare, or a farm is the place itself. Wailing
 -- Caverns is in the Barrens and both factions walk in, so that pin is not
--- a Horde leveling pin. Quest starts and city vendors stay on the deny list.
+-- a Horde leveling pin. A quest start ignores that leveling-zone list, and
+-- still hides a pin inside the other faction's capital. City vendors stay.
 function GQ.Data:PinIgnoresFactionZone(row)
     local note = row and row.note
+    if note == "beginning of the quest or chain" then
+        return "quest"
+    end
     if note == "where this rare spawns"
         or note == "a farming spot"
         or note == "where the recipe drops"
@@ -2878,7 +1876,12 @@ function GQ.Data:SpotVisible(spot, faction, ignoreMapDeny)
     if not spot then
         return false
     end
-    if not ignoreMapDeny then
+    if ignoreMapDeny == "quest" then
+        local cities = faction and self.FACTION_CITY_DENY and self.FACTION_CITY_DENY[faction]
+        if cities and spot.map and cities[spot.map] then
+            return false
+        end
+    elseif not ignoreMapDeny then
         local deny = faction and self.FACTION_ZONE_DENY[faction]
         if deny and spot.map and deny[spot.map] then
             return false
@@ -2920,22 +1923,22 @@ function GQ.Data:EntryMatchesPlayerFaction(entry)
         return false
     end
 
-    -- Open-world rares stay listed for both factions. The patrol may sit in
-    -- the other side's leveling zone (Rohh the Silent, Redridge Mountains).
-    -- A generic world drop names no creature. The catalog zone is one example,
-    -- so Westfall does not hide Frayed Cloak from Horde. A named creature stays
-    -- in the zone it actually lives in.
+    -- A faction zone is not a lock on every hunt. The Barrens is the example.
+    -- Elwynn does not hide a wolf from Horde, and the Barrens does not hide a
+    -- drop or a both-faction quest from Alliance. A Horde-only hunt stays off
+    -- Alliance, and an Alliance-only hunt stays off Horde.
     local zone = entry.zone
-    local genericDrop = entry.sourceType == "world_drop"
-        and (not entry.npc or entry.npc == "")
-        and type(entry.instructions) == "string"
-        and entry.instructions:sub(1, 10) == "World drop"
-    if not genericDrop and not entry.zoneOpen and entry.sourceType ~= "rare_npc" and zone and self.FACTION_ZONE_DENY[faction] and self.FACTION_ZONE_DENY[faction][zone] then
+    local openHunt = entry.sourceType == "world_drop" or entry.sourceType == "rare_npc"
+        or entry.sourceType == "quest_reward"
+    if not openHunt and not entry.zoneOpen and zone and self.FACTION_ZONE_DENY[faction] and self.FACTION_ZONE_DENY[faction][zone] then
         return false
     end
 
-    local locked = self.questFaction and entry.itemId and self.questFaction[entry.itemId]
-    if locked and locked ~= faction then
+    local function lockedSide(tbl)
+        local side = tbl and itemId and tbl[itemId]
+        return side and side ~= faction
+    end
+    if lockedSide(self.questFaction) or lockedSide(self.vendorSide) or lockedSide(self.dropFaction) then
         return false
     end
 
@@ -3118,6 +2121,32 @@ local PVP_RANK_TITLES = {
     { "Scout's", "Scout (Rank 1)" },
     { "Grunt's", "Grunt (Rank 2)" },
 }
+
+-- Season 1 rare sets keep these titles and are bought with Honor.
+-- The Forever tooltip has no rank line. Premier epics are not in this list.
+local RARE_SET_HONOR_ONLY = {
+    "Lieutenant Commander's",
+    "Knight-Lieutenant's",
+    "Knight-Captain's",
+    "Knight-Champion's",
+    "Blood Guard's",
+    "Legionnaire's",
+    "Centurion's",
+    "Champion's",
+}
+
+function GQ.Data:RarePvpSetBoughtWithHonor(name)
+    if type(name) ~= "string" or name == "" or name:sub(1, 8) == "Premier " then
+        return false
+    end
+    for i = 1, #RARE_SET_HONOR_ONLY do
+        local prefix = RARE_SET_HONOR_ONLY[i]
+        if name:sub(1, #prefix) == prefix then
+            return true
+        end
+    end
+    return false
+end
 
 function GQ.Data:PvpRankLabel(name)
     if type(name) ~= "string" or name == "" then
@@ -5427,11 +4456,13 @@ end
 
 function GQ.Data:InvalidateSpecCache()
     self._queryCache = nil
+    self._warmUnfinished = nil
     self._activeBandCache = nil
 end
 
 function GQ.Data:InvalidateQueryCache()
     self._queryCache = nil
+    self._warmUnfinished = nil
     self._activeBandCache = nil
     self._gearScoreCache = nil
     self._linkEntryCache = nil
@@ -6273,7 +5304,9 @@ function GQ.Data:SlotScoreSpan(slotName, handKind)
         end
     end
     if GQ.Log and GQ.Log.GetSlotRankList and slotName then
-        for _, entry in ipairs(GQ.Log:GetSlotRankList(slotName, handKind) or {}) do
+        -- The bar's 0-100 span is the scored list. Only Guide Gear and the
+        -- other filters change which hunts show. They do not change this span.
+        for _, entry in ipairs(GQ.Log:GetSlotRankList(slotName, handKind, true) or {}) do
             local score = entry.pipelineScore
             if handKind == "both" then
                 score = self:DisplayedWeaponScore(entry)
@@ -6304,6 +5337,15 @@ function GQ.Data:WornSlotIndex(slotName, itemId, handKind, itemLink)
         local entry = self:EntryForItemLink(itemLink)
         if entry and type(entry.pipelineScore) == "number" then
             local indexScore = entry.pipelineScore
+            -- A ranged suffix is stored at the top of the range. The index
+            -- on the worn piece is the roll in the link.
+            if entry.suffixRange and string.find(entry.suffixRange, "%d+%-%d+")
+                and GQ.Compare and GQ.Compare.ScoreItemLinkStats then
+                local actual = GQ.Compare:ScoreItemLinkStats(itemLink, slotName)
+                if type(actual) == "number" and actual > 0 and actual < indexScore then
+                    indexScore = actual
+                end
+            end
             if self.EntryIsDamagingWeapon and self:EntryIsDamagingWeapon(entry) then
                 local shown = self:DisplayedWeaponScore(entry)
                 if type(shown) == "number" and shown > 0 then
@@ -6391,7 +5433,7 @@ function GQ.Data:WornHandScore(invSlot, slotName)
         return 0
     end
     local itemId = tonumber(string.match(link, "item:(%d+)"))
-    local score = itemId and self:EquippedPipelineScore(itemId, slotName)
+    local score = itemId and self:WornRollScore(itemId, slotName, link)
     if type(score) == "number" then
         return score
     end
@@ -6421,6 +5463,8 @@ function GQ.Data:TwoHandCompetesWithPair()
     -- Enhancement has no second weapon. A rogue cannot wear a two-hander.
     -- Feral stays on the two-hand list. Everyone else can hold a two-hander
     -- or a main hand plus an off-hand piece, so those two loadouts share a scale.
+    -- Protection paladin does not hunt a two-hander. A one-hander plus a shield
+    -- still competes with a two-hander the character is already wearing.
     if self:UsesTwoHandOnlyWeapons() then
         return false
     end
@@ -6764,6 +5808,76 @@ function GQ.Data:DisplayedWeaponScore(entry)
     return entry and entry.pipelineScore
 end
 
+-- The page place is a label. The 0-100 index stays the scored list, including
+-- while Only Guide Gear is showing only that page.
+function GQ.Data:GuideList(slotName)
+    if self._guideListBusy or not (GQ.Log and GQ.Log.GetSlotRankList) or not slotName then
+        return nil
+    end
+    local slot = slotName
+    if self.NormalizeSlotName then
+        slot = self:NormalizeSlotName(slotName) or slotName
+    end
+    if slot == "OffHand" then
+        slot = "SecondaryHand"
+    end
+    self._guideListBusy = true
+    local list = GQ.Log:GetSlotRankList(slot)
+    self._guideListBusy = nil
+    if not list or #list == 0 then
+        return nil
+    end
+    for i = 1, #list do
+        if list[i].origin ~= "guide" then
+            return nil
+        end
+    end
+    return list
+end
+
+function GQ.Data:GuideRankIndex(entry)
+    -- Page place must not become the 0-100 score. First on the Wowhead page
+    -- is not rank 1 of this slot unless the scorer put it there.
+    return nil
+end
+
+function GQ.Data:WornGuideBaseline(entry)
+    if not entry then
+        return nil
+    end
+    local slot = entry.slot
+    if self.NormalizeSlotName then
+        slot = self:NormalizeSlotName(slot) or slot
+    end
+    local list = self:GuideList(slot)
+    if not list then
+        return nil
+    end
+    local slots = self:GetInventorySlots(slot) or {}
+    local filled = 0
+    local worst
+    for i = 1, #slots do
+        local itemId = self:EquippedItemId(slots[i])
+        if itemId then
+            filled = filled + 1
+            local index = 0
+            for j = 1, #list do
+                if list[j].itemId == itemId then
+                    index = self:GuideRankIndex(list[j]) or 0
+                    break
+                end
+            end
+            if not worst or index < worst then
+                worst = index
+            end
+        end
+    end
+    if filled == 0 or (#slots > 1 and filled < #slots) then
+        return nil
+    end
+    return worst or 0
+end
+
 function GQ.Data:GearScoreIndex(score, minScore, maxScore)
     if type(score) ~= "number" then
         return nil
@@ -6814,9 +5928,45 @@ function GQ.Data:GearScoreEquipKey(slotName)
     local slots = slotName and self:GetInventorySlots(slotName) or {}
     local parts = {}
     for i = 1, #slots do
-        parts[i] = tostring(self:EquippedItemId(slots[i]) or 0)
+        local link = GetInventoryItemLink and GetInventoryItemLink("player", slots[i])
+        parts[i] = link or tostring(self:EquippedItemId(slots[i]) or 0)
     end
     return table.concat(parts, ",")
+end
+
+-- The hunt row for a random suffix is the top of the range. Infiltrator
+-- Bracers of Agility are stored as +7, and the +6 she is wearing is a
+-- worse piece. The arrow uses the roll on the link.
+function GQ.Data:WornRollScore(itemId, slotName, itemLink)
+    -- The worn piece is compared to the jackpot the hunt shows for this
+    -- exact suffix. A lower number in that range is not the piece on the
+    -- list, and a different "of" is a different enchant.
+    if itemLink and self.EntryForItemLink then
+        local entry = self:EntryForItemLink(itemLink)
+        if entry and entry.suffix and entry.suffix ~= ""
+            and self:EntrySuffixMatchesLink(entry, itemLink)
+            and type(entry.pipelineScore) == "number" then
+            return entry.pipelineScore
+        end
+        if entry and (not entry.suffix or entry.suffix == "")
+            and type(entry.pipelineScore) == "number" then
+            return entry.pipelineScore
+        end
+    end
+    local stored = self:EquippedPipelineScore(itemId, slotName)
+    if itemLink and self.ItemLinkFullName then
+        local fullName = self:ItemLinkFullName(itemLink)
+        if fullName and string.find(fullName, " of ", 1, true) then
+            if GQ.Compare and GQ.Compare.ScoreItemLinkStats then
+                local actual = GQ.Compare:ScoreItemLinkStats(itemLink, slotName)
+                if type(actual) == "number" and actual > 0 then
+                    return actual
+                end
+            end
+            return nil
+        end
+    end
+    return stored
 end
 
 -- The row of this item on the list in front of the player. Another spec's
@@ -6869,7 +6019,7 @@ function GQ.Data:GearScoreContext(slotName, handKind)
     end
 
     if GQ.Log and GQ.Log.GetSlotRankList and slotName then
-        for _, entry in ipairs(GQ.Log:GetSlotRankList(slotName, handKind) or {}) do
+        for _, entry in ipairs(GQ.Log:GetSlotRankList(slotName, handKind, true) or {}) do
             -- Shields stay in the off-hand slot. A shield score is several
             -- times a weapon score, and putting it on this scale turned the
             -- rank #1 weapon into a 9.
@@ -6896,7 +6046,8 @@ function GQ.Data:GearScoreContext(slotName, handKind)
             empty = true
         else
             equippedIds[itemId] = true
-            local score = self:EquippedPipelineScore(itemId, dataSlot)
+            local wornLink = GetInventoryItemLink and GetInventoryItemLink("player", invSlot)
+            local score = self:WornRollScore(itemId, dataSlot, wornLink)
             if handKind == "both" then
                 local shown = self:WornListScore(itemId, dataSlot)
                 if type(shown) == "number" then
@@ -7299,6 +6450,22 @@ function GQ.Data:GearScoreTooltipLine(entry)
     else
         rankText = nil
     end
+    local specName
+    if GQ.Spec and GQ.GetEffectiveClass and GQ.GetEffectiveSpec then
+        local classFile = GQ:GetEffectiveClass()
+        local spec = GQ:GetEffectiveSpec()
+        if classFile and GQ.Spec.GetOptions then
+            for _, opt in ipairs(GQ.Spec:GetOptions(classFile) or {}) do
+                if opt.id == spec then
+                    specName = L[opt.label] or opt.label
+                    break
+                end
+            end
+        end
+    end
+    if rankText and specName and specName ~= "" then
+        rankText = string.format(L["%s (your selected spec): %s"], specName, rankText)
+    end
     if rankText and GQ.Log and GQ.Log.OffHandPairNote then
         local pairNote = GQ.Log:OffHandPairNote(entry)
         if pairNote then
@@ -7341,19 +6508,37 @@ end
 
 -- Simulation still gets these lines. A rank does not depend on worn gear.
 function GQ.Data:AppendOtherSpecRanks(tooltip, link, entry)
-    if not (link or entry) or not self:OtherSpecRanksEnabled() or not (GQ.Log and GQ.Log.OtherSpecRankLines) then
+    if not (link or entry) or not (GQ.Log and GQ.Log.OtherSpecRankLines) then
         return
     end
-    local ok, lines = pcall(GQ.Log.OtherSpecRankLines, GQ.Log, link, entry)
-    if not ok or not lines then
+    -- The spec on screen stays, including "Enhancement: Not ranked for your
+    -- level". The Tooltips page hides the specs that are not selected.
+    local currentLine = GQ.Log.CurrentSpecRankLine and GQ.Log:CurrentSpecRankLine(link, entry)
+    local lines
+    if self:OtherSpecRanksEnabled() then
+        local ok, result = pcall(GQ.Log.OtherSpecRankLines, GQ.Log, link, entry)
+        if ok then
+            lines = result
+        end
+    end
+    if not currentLine and (not lines or #lines == 0) then
         return
     end
     if not tooltip.gqScoreLineAdded then
         tooltip.gqScoreLineAdded = true
         tooltip:AddLine(" ")
     end
-    for i = 1, #lines do
-        tooltip:AddLine("|cffd9bf73" .. lines[i] .. "|r", 1, 1, 1)
+    if not tooltip.gqGearQuestHeader then
+        tooltip.gqGearQuestHeader = true
+        tooltip:AddLine("|cffffd100" .. L["GearQuest"] .. "|r")
+    end
+    if currentLine then
+        tooltip:AddLine(currentLine, 1, 1, 1)
+    end
+    if lines then
+        for i = 1, #lines do
+            tooltip:AddLine("|cffd9bf73" .. lines[i] .. "|r", 1, 1, 1)
+        end
     end
 end
 
@@ -7390,9 +6575,13 @@ function GQ.Data:AppendGearScoreLine(tooltip, entry)
     end
     tooltip.gqScoreLineAdded = true
     tooltip:AddLine(" ")
+    if not tooltip.gqGearQuestHeader then
+        tooltip.gqGearQuestHeader = true
+        tooltip:AddLine("|cffffd100" .. L["GearQuest"] .. "|r")
+    end
     if enchant then
         tooltip.gqEnchantAdded = true
-        tooltip:AddLine(enchant, 1, 1, 1)
+        GQ.Enchant:AddLines(tooltip, enchant)
     end
     if line then
         tooltip:AddLine(line, 1, 1, 1)
@@ -7437,9 +6626,16 @@ function GQ.Data:EntryForItemLink(link)
         end
         return current
     end
+    local level = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
+    local function inStrictBand(entry)
+        return level >= (entry.minLevel or 1) and level <= (entry.maxLevel or level)
+    end
     local suffixRows, rows = {}, {}
     for _, entry in ipairs(self:GetEntriesByItemId(itemId)) do
-        if type(entry.pipelineScore) == "number" and self:EntryMatchesPlayerBand(entry) then
+        -- The five-level grace keeps a hunt on the list a little past its band.
+        -- The tooltip uses the band that contains this level. A grace-only row
+        -- used to match, then print nothing under the enchant.
+        if type(entry.pipelineScore) == "number" and inStrictBand(entry) and self:EntryMatchesPlayerBand(entry) then
             if entry.suffix and entry.suffix ~= "" then
                 if self:EntrySuffixMatchesLink(entry, link) then
                     suffixRows[#suffixRows + 1] = entry
@@ -7482,7 +6678,7 @@ function GQ.Data:AddGearScoreToItemTooltip(tooltip)
                 tooltip.gqScoreLineAdded = true
                 tooltip.gqEnchantAdded = true
                 tooltip:AddLine(" ")
-                tooltip:AddLine(enchant, 1, 1, 1)
+                GQ.Enchant:AddLines(tooltip, enchant)
             end
         end
         self:AppendOtherSpecRanks(tooltip, link)
@@ -7491,7 +6687,8 @@ function GQ.Data:AddGearScoreToItemTooltip(tooltip)
     tooltip.gqScoreBusy = true
     local entry = self:EntryForItemLink(link)
     if not entry then
-        local miss = self:GearScoreMissText(link)
+        local currentLine = GQ.Log and GQ.Log.CurrentSpecRankLine and GQ.Log:CurrentSpecRankLine(link, nil)
+        local miss = not currentLine and self:GearScoreMissText(link)
         local enchant = GQ.Enchant and GQ.Enchant.Text and not tooltip.gqEnchantAdded and GQ.Enchant:Text(link, nil)
         if not miss and not enchant then
             self:AppendOtherSpecRanks(tooltip, link)
@@ -7502,7 +6699,7 @@ function GQ.Data:AddGearScoreToItemTooltip(tooltip)
         tooltip:AddLine(" ")
         if enchant then
             tooltip.gqEnchantAdded = true
-            tooltip:AddLine(enchant, 1, 1, 1)
+            GQ.Enchant:AddLines(tooltip, enchant)
         end
         if miss then
             tooltip:AddLine(miss, 0.69, 0.69, 0.69)
@@ -7513,14 +6710,15 @@ function GQ.Data:AddGearScoreToItemTooltip(tooltip)
     end
     self:AppendGearScoreLine(tooltip, entry)
     if not tooltip.gqScoreLineAdded then
-        local miss = self:GearScoreMissText(link)
+        local currentLine = GQ.Log and GQ.Log.CurrentSpecRankLine and GQ.Log:CurrentSpecRankLine(link, entry)
+        local miss = not currentLine and self:GearScoreMissText(link)
         local enchant = GQ.Enchant and GQ.Enchant.Text and not tooltip.gqEnchantAdded and GQ.Enchant:Text(link, entry)
         if miss or enchant then
             tooltip.gqScoreLineAdded = true
             tooltip:AddLine(" ")
             if enchant then
                 tooltip.gqEnchantAdded = true
-                tooltip:AddLine(enchant, 1, 1, 1)
+                GQ.Enchant:AddLines(tooltip, enchant)
             end
             if miss then
                 tooltip:AddLine(miss, 0.69, 0.69, 0.69)
@@ -7691,6 +6889,7 @@ function GQ.Data:HookItemScoreTooltips()
         tip:HookScript("OnTooltipCleared", function(self)
             self.gqScoreLineAdded = nil
             self.gqEnchantAdded = nil
+            self.gqGearQuestHeader = nil
         end)
     end
 
@@ -7773,10 +6972,39 @@ function GQ.Data:BuildTopUpgradesForSlot(slotName, maxResults, ignoreWeaponFilte
     maxResults = maxResults or self:GetMaxUpgradesForSlot(slotName)
     self:EnsureQueryCache()
 
-    local cacheKey = slotName .. ":" .. maxResults .. (ignoreWeaponFilter and ":open" or "")
+    local guideMode = GQ.Log and GQ.Log.OnlyGuideGearEnabled and GQ.Log:OnlyGuideGearEnabled()
+    local cacheKey = self:TopUpgradeCacheKey(slotName, maxResults, ignoreWeaponFilter)
     local cached = self._queryCache.topUpgrades[cacheKey]
     if cached then
         return cached
+    end
+
+    if guideMode then
+        local guide = {}
+        for _, entry in ipairs(self:GetCandidatesForSlot(slotName)) do
+            if entry.guidePlace
+                and self:EntryFitsPaperDollSlot(entry, slotName, ignoreWeaponFilter)
+                and not (GQ.Log and GQ.Log.IsHuntRemoved and GQ.Log:IsHuntRemoved(entry)) then
+                guide[#guide + 1] = entry
+            end
+        end
+        if #guide > 0 then
+            table.sort(guide, function(a, b)
+                local placeA = a.guidePlace or 99
+                local placeB = b.guidePlace or 99
+                if placeA ~= placeB then
+                    return placeA < placeB
+                end
+                return (a.itemId or 0) < (b.itemId or 0)
+            end)
+            local results = {}
+            local count = math.min(maxResults, #guide)
+            for i = 1, count do
+                results[i] = guide[i]
+            end
+            self._queryCache.topUpgrades[cacheKey] = results
+            return results
+        end
     end
 
     local removedAny = false
@@ -7817,8 +7045,19 @@ function GQ.Data:PeekTopUpgradesForSlot(slotName)
         return nil
     end
     slotName = self:NormalizeSlotName(slotName)
-    local maxResults = self:GetMaxUpgradesForSlot(slotName)
-    return cache.topUpgrades[slotName .. ":" .. maxResults]
+    return cache.topUpgrades[self:TopUpgradeCacheKey(slotName)]
+end
+
+-- The warm, the peek, and the "is this slot done" check have to use one key.
+-- Only Guide Gear stores slot:3:guide. Looking up slot:3 never hit, so the
+-- warm never counted as finished and auto-complete started it again.
+function GQ.Data:TopUpgradeCacheKey(slotName, maxResults, ignoreWeaponFilter)
+    slotName = self:NormalizeSlotName(slotName)
+    maxResults = maxResults or self:GetMaxUpgradesForSlot(slotName)
+    local guideMode = GQ.Log and GQ.Log.OnlyGuideGearEnabled and GQ.Log:OnlyGuideGearEnabled()
+    return slotName .. ":" .. maxResults
+        .. (ignoreWeaponFilter and ":open" or "")
+        .. (guideMode and ":guide" or "")
 end
 
 function GQ.Data:WarmSlotNames()
@@ -7851,7 +7090,8 @@ function GQ.Data:IsQueryCacheWarm()
                 return false
             end
             local maxResults = self:GetMaxUpgradesForSlot(slotName)
-            if #candidates > 0 and not (cache.topUpgrades and cache.topUpgrades[slotName .. ":" .. maxResults]) then
+            local topKey = self:TopUpgradeCacheKey(slotName, maxResults)
+            if #candidates > 0 and not (cache.topUpgrades and cache.topUpgrades[topKey]) then
                 return false
             end
         end
@@ -8206,6 +7446,49 @@ function GQ.Data:UsesTwoHandOnlyWeapons()
     return classFile == "SHAMAN" and spec == "enhancement"
 end
 
+function GQ.Data:UsesOneHandAndShield()
+    -- Protection paladin wears a one-hander and a shield. A two-hander is not a hunt.
+    local classFile = GQ.GetEffectiveClass and GQ:GetEffectiveClass()
+    local spec = self:RuleSpec()
+    return classFile == "PALADIN" and spec == "protection"
+end
+
+function GQ.Data:ClientEquipIsTwoHand(itemId)
+    if not itemId or not GetItemInfoInstant then
+        return false
+    end
+    local _, _, _, equipLoc = GetItemInfoInstant(itemId)
+    return equipLoc == "INVTYPE_2HWEAPON"
+end
+
+function GQ.Data:AssassinationDaggerOnly()
+    -- Ambush, Backstab, and Mutilate require a dagger in both hands.
+    local classFile = GQ.GetEffectiveClass and GQ:GetEffectiveClass()
+    local spec = self:RuleSpec()
+    return classFile == "ROGUE" and spec == "assassination"
+end
+
+function GQ.Data:DropsNonDagger(entry)
+    if not self:AssassinationDaggerOnly() then
+        return false
+    end
+    local kind = self:WeaponTypeOf(entry)
+    if not kind then
+        return false
+    end
+    return kind ~= "Dagger"
+end
+
+function GQ.Data:DropsTwoHandWeapon(entry)
+    if not self:UsesOneHandAndShield() then
+        return false
+    end
+    if self:EntryIsTwoHand(entry) then
+        return true
+    end
+    return entry and self:ClientEquipIsTwoHand(entry.itemId) or false
+end
+
 function GQ.Data:PairsWeaponWithOffHand()
     local classFile = GQ.GetEffectiveClass and GQ:GetEffectiveClass()
     local spec = self.RuleSpec and self:RuleSpec() or (GQ.GetEffectiveSpec and GQ:GetEffectiveSpec())
@@ -8294,6 +7577,9 @@ end
 
 function GQ.Data:EntryFitsPaperDollSlot(entry, slotName, ignoreWeaponFilter)
     slotName = self:NormalizeSlotName(slotName)
+    if (slotName == "MainHand" or slotName == "SecondaryHand") and (self:DropsTwoHandWeapon(entry) or self:DropsNonDagger(entry)) then
+        return false
+    end
     local function allow(ok)
         if not ok then
             return false
@@ -8765,6 +8051,9 @@ function GQ.Data:WeaponCanEquipHand(entry, hand)
     if not entry or not self:EntryIsDamagingWeapon(entry) then
         return false
     end
+    if self:DropsTwoHandWeapon(entry) or self:DropsNonDagger(entry) then
+        return false
+    end
     if hand == "two" then
         return self:EntryIsTwoHand(entry)
     end
@@ -8793,6 +8082,9 @@ function GQ.Data:WeaponFitsFilterHand(entry, hand)
         return false
     end
     if not entry or not self:EntryIsDamagingWeapon(entry) then
+        return false
+    end
+    if self:DropsTwoHandWeapon(entry) or self:DropsNonDagger(entry) then
         return false
     end
     if hand == "two" then

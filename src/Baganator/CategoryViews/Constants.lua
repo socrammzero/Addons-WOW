@@ -264,6 +264,7 @@ tAppendAll(addonTable.CategoryViews.Constants.DefaultCategories, {
     name = addonTable.Locales.CATEGORY_EQUIPMENT_SETS_AUTO,
     auto = "equipment_sets",
     priorityOffset = -10,
+    noPriority = true,
   },
   {
     key = "weapon",
@@ -385,6 +386,7 @@ addonTable.Utilities.OnAddonLoaded("TradeSkillMaster", function()
     name = addonTable.Locales.CATEGORY_TRADESKILLMASTER_AUTO,
     auto = "tradeskillmaster",
     priorityOffset = -15,
+    noPriority = true,
   }
   table.insert(addonTable.CategoryViews.Constants.DefaultCategories, spec)
   addonTable.CategoryViews.Constants.SourceToCategory[spec.source] = spec

@@ -423,17 +423,30 @@ function HealBot_TogglePanel(HBpanel, sound)
 end
 
 
+local hbPendingFrameStops={}
+local hbFrameMoveEvents=CreateFrame("Frame")
+
 function HealBot_StartMoving(HBframe, frame)
       --HealBot_setCall("HealBot_StartMoving")
+    -- Protected frame movement is forbidden in combat on every client.
+    if InCombatLockdown() then return false end
     if not HBframe.isMoving then
         HBframe:StartMoving();
         HBframe.isMoving=true;
         if frame and hbv_Skins_GetBoolean("General", "STICKYFRAME") and frame>1 then HealBot_luVars["MovingFrame"]=frame end
     end
+    return true
 end
 
 function HealBot_StopMoving(HBframe,frame)
       --HealBot_setCall("HealBot_StopMoving")
+    -- Combat can begin between mouse-down and mouse-up, including option drags.
+    if InCombatLockdown() then
+        hbPendingFrameStops[HBframe]=frame or false
+        hbFrameMoveEvents:RegisterEvent("PLAYER_REGEN_ENABLED")
+        return
+    end
+    hbPendingFrameStops[HBframe]=nil
     if ( HBframe.isMoving ) then
         HBframe:StopMovingOrSizing();
         HBframe.isMoving=false;
@@ -447,6 +460,16 @@ function HealBot_StopMoving(HBframe,frame)
         HealBot_Action_setPoint(frame, true)
     end
 end
+
+hbFrameMoveEvents:SetScript("OnEvent", function(self)
+    if InCombatLockdown() then return end
+    for HBframe, frame in pairs(hbPendingFrameStops) do
+        HealBot_StopMoving(HBframe, frame or nil)
+    end
+    if not next(hbPendingFrameStops) then
+        self:UnregisterEvent("PLAYER_REGEN_ENABLED")
+    end
+end)
 
 function HealBot_CheckFrameHorizontal(frame, aType)
     local Hcenter=GetScreenWidth()/2
@@ -829,7 +852,7 @@ function HealBot_SlashCmd(cmd)
                     SetCVar("scriptProfile", "0");
                     ReloadUI()
                 else
-                    HealBot_AddChat("No en combate")
+                    HealBot_AddChat("Not In Combat")
                 end
             end
         elseif (HBcmd == "aggro" and x and y) then
@@ -1084,6 +1107,11 @@ end
 local hbPowerCurrent, hbPowerMax, pLowManaDrinkNeed=0,0,false
 function HealBot_UnitMana(button)
       --HealBot_setCall("HealBot_UnitMana", button)
+    if HEALBOT_FOREVER and InCombatLockdown() and HealBot_Forever_RefreshTarget and
+       (button.unit=="target" or button.unit=="targettarget" or button.unit=="focus") then
+        HealBot_Forever_RefreshTarget(button)
+        return
+    end
     button.mana.update=false
     if button.mana.change then HealBot_Action_setButtonManaBarCol(button) end
     if button.status.current<HealBot_Unit_Status["DEAD"] then
@@ -3072,6 +3100,11 @@ local HealBot_Health80={
 local health,healthMax,healthIsSecret=0,0,false
 function HealBot_UnitHealth(button, force)
       --HealBot_setCall("HealBot_UnitHealth", button)
+    if HEALBOT_FOREVER and InCombatLockdown() and HealBot_Forever_RefreshTarget and
+       (button.unit=="target" or button.unit=="targettarget" or button.unit=="focus") then
+        HealBot_Forever_RefreshTarget(button)
+        return
+    end
     button.health.updhlth=false
     --button.health.nextcheck=HealBot_TimeNow+HealBot_luVars["healthCheckInterval"]
     if button.status.current<HealBot_Unit_Status["DC"] then
@@ -3546,6 +3579,7 @@ function HealBot_Not_Fighting()
     if not InCombatLockdown() then
         if HealBot_Data["UILOCK"] then
             HealBot_Data["UILOCK"]=false
+            if HEALBOT_MIDNIGHT then HealBot_Aura_RefreshAfterCombat() end
             HealBot_luVars["CheckAuraFlags"]=true
             HealBot_luVars["HealBot_RunTimers"]=true
             HealBot_luVars["HealBot_RunDelayTimers"]=true
@@ -4548,7 +4582,7 @@ end
 function HealBot_UnitEnemyTargetUpdate(unit, guid)
     if HealBot_MobTarget[unit] and UnitExists(unit.."target") then
         aButton=HealBot_Panel_AllButton(unit.."target")
-        if aButton and not aButton.special.unit and hbv_Skins_GetFrameVar("BarAggro", "TARGETED", aButton.frame) then
+        if aButton and not aButton.special.unit and hbv_Skins_GetFrameBoolean("BarAggro", "TARGETED", aButton.frame) then
             if not hbv_Skins_GetFrameVar("BarAggro", "TARBOSSONLY", aButton.frame) or (HealBot_UnitClassification(unit) or "") == "Boss" then
                 if HealBot_MobTarget[unit] ~= aButton.unit then
                     if HealBot_Panel_AllUnitButtonCheck(unit) then
@@ -5348,7 +5382,7 @@ end
 
 function HealBot_InitSpells()
       --HealBot_setCall("HealBot_InitSpells")
-    HealBot_Init_Spells_Defaults();
+    if HealBot_Init_Spells_Defaults() == false then return end
     HealBot_Options_InitDebuffTypes()
     HealBot_Timers_Set("PLAYER","InitSmartCast",true)
 end

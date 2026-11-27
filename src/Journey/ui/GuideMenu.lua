@@ -156,7 +156,7 @@ local function createGuideMenu()
 				table.insert(
 						_menu,
 						guideMenuItem)
-				if (installed and guideInfo.recommended and CheckCondition(guideInfo, guideInfo.recommended)) then
+				if (not GuideNavigationService.IsGuideSet() and installed and guideInfo.recommended and CheckCondition(guideInfo, guideInfo.recommended)) then
 					table.insert(recommendedMenuData, guideMenuItem)
 				end
 			end
@@ -281,14 +281,16 @@ local function createGuideMenu()
 					end
 				})
 	end
-	table.insert(
-			menuData,
-			1,
-			{
-				text = "",
-				isTitle = true,
-				notCheckable = true
-			})
+	if (returnToLevelingGuide or (returnToRuneGuide and not returnToRuneGuideIsComplete)) then
+		table.insert(
+				menuData,
+				1,
+				{
+					text = "",
+					isTitle = true,
+					notCheckable = true
+				})
+	end
 	table.insert(
 			menuData,
 			1,

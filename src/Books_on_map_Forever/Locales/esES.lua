@@ -128,6 +128,11 @@ L["Report a bug on Discord: press Ctrl+C to copy the link."] = "Informa de un er
 L["Bug"] = "Bug"
 L["Books"] = "Libros"
 L["Language"] = "Idioma"
+L["Theme"] = "Tema"
+L["Default"] = "Predeterminado"
+L["game interface"] = "interfaz del juego"
+L["The interface will be reloaded to apply the theme."] = "La interfaz se recargará para aplicar el tema."
+L["All settings are in the addon window. You can also open it with /bom."] = "Todos los ajustes están en la ventana del addon. También puedes abrirla con /bom."
 
 -- reward slots (INVTYPE_*) and types (ITEM_SUBCLASS_classID_subclassID): official game names
 L["INVTYPE_NECK"] = "Cuello"

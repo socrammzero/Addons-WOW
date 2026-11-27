@@ -4,6 +4,7 @@
 local _, GQ = ...
 GQ.Data = GQ.Data or {}
 
+
 GQ.Data.vendorCost = {}
 GQ.Data.vendorCost[85] = { copper = 62 }
 GQ.Data.vendorCost[193] = { copper = 48 }
@@ -449,13 +450,6 @@ GQ.Data.vendorCost[223073] = { copper = 88480 }
 GQ.Data.vendorCost[223074] = { copper = 101548 }
 GQ.Data.vendorCost[223075] = { copper = 83052 }
 GQ.Data.vendorCost[223078] = { copper = 99535 }
-GQ.Data.vendorCost[226801] = { copper = 125098 }
-GQ.Data.vendorCost[226803] = { copper = 129325 }
-GQ.Data.vendorCost[226804] = { copper = 172589 }
-GQ.Data.vendorCost[226930] = { copper = 49928 }
-GQ.Data.vendorCost[226931] = { copper = 101344 }
-GQ.Data.vendorCost[226932] = { copper = 135617 }
-GQ.Data.vendorCost[226935] = { copper = 102807 }
 GQ.Data.vendorCost[227042] = { copper = 65791 }
 GQ.Data.vendorCost[227043] = { copper = 66027 }
 GQ.Data.vendorCost[227044] = { copper = 63647 }
@@ -713,7 +707,32 @@ GQ.Data.vendorCost[277091] = { copper = 659 }
 GQ.Data.vendorCost[287063] = { copper = 3612, sellers = { ["Frederick Stover"] = 3612, ["Kuna Thunderhorn"] = 3802, ["Landria"] = 3802, ["Railee Thriceforged"] = 3612, ["Rallic Finn"] = 3802 } }
 
 GQ.Data.questChain = {}
+GQ.Data.questChain[219343] = { {80526, "Fool Me Twice"}, {80411, "The Talisman of Kazdor"}, {80453, "Best Laid Plans"}, {80454, "One Last Drop"}, {80455, "Biding Our Time"} }
+GQ.Data.questChain[270111] = { {7845, "Kidnapped Elder Torntusk!"}, {7846, "Recover the Key!"}, {7847, "Return to Primal Torntusk"} }
+GQ.Data.questChain[9655] = { {2879, "The Stave of Equinex"}, {2942, "The Morrow Stone"} }
+GQ.Data.questChain[9636] = { {2872, "Stoley's Debt"}, {2873, "Stoley's Shipment"}, {2874, "Deliver to MacKinley"} }
+GQ.Data.questChain[9531] = { {2861, "Tabetha's Task"}, {2846, "Tiara of the Deep"} }
+GQ.Data.questChain[7329] = { {1505, "Veteran Uzzek"}, {1498, "Path of Defense"}, {1502, "Thun'grim Firegaze"}, {1503, "Forged Steel"} }
+GQ.Data.questChain[6789] = { {1375, "Khan Shaka"}, {1381, "Khan Hratha"} }
+GQ.Data.questChain[4548] = { {665, "Sunken Treasure"}, {666, "Sunken Treasure"} }
+GQ.Data.questChain[3269] = { {380, "Night Web's Hollow"}, {381, "The Scarlet Crusade"} }
+GQ.Data.questChain[3268] = { {380, "Night Web's Hollow"}, {381, "The Scarlet Crusade"} }
+GQ.Data.questChain[272186] = { {93594, "Word of the Woods"}, {93404, "Rot and Regret"} }
+GQ.Data.questChain[272187] = { {93594, "Word of the Woods"}, {93404, "Rot and Regret"} }
 GQ.Data.questChain[60] = 1
+GQ.Data.questChain[22002] = { Alliance = { {84152, "An Earnest Proposition"}, {84168, "Just Compensation"} }, Horde = { {84159, "An Earnest Proposition"}, {84175, "Just Compensation"} } }
+GQ.Data.questChain[22008] = { Alliance = { {84152, "An Earnest Proposition"}, {84168, "Just Compensation"}, {84184, "Anthion's Parting Words"} }, Horde = { {84159, "An Earnest Proposition"}, {84175, "Just Compensation"}, {84191, "Anthion's Parting Words"} } }
+GQ.Data.questChain[22011] = { Alliance = { {84148, "An Earnest Proposition"} }, Horde = { {84156, "An Earnest Proposition"} } }
+GQ.Data.questChain[22013] = { Alliance = { {84148, "An Earnest Proposition"}, {84164, "Just Compensation"}, {84180, "Anthion's Parting Words"}, {84196, "Saving the Best for Last"} }, Horde = { {84156, "An Earnest Proposition"}, {84172, "Just Compensation"}, {84188, "Anthion's Parting Words"}, {84204, "Saving the Best for Last"} } }
+GQ.Data.questChain[22060] = { Alliance = { {84148, "An Earnest Proposition"}, {84164, "Just Compensation"}, {84180, "Anthion's Parting Words"}, {84196, "Saving the Best for Last"} }, Horde = { {84156, "An Earnest Proposition"}, {84172, "Just Compensation"}, {84188, "Anthion's Parting Words"}, {84204, "Saving the Best for Last"} } }
+GQ.Data.questChain[22061] = { Alliance = { {84148, "An Earnest Proposition"}, {84164, "Just Compensation"}, {84180, "Anthion's Parting Words"} }, Horde = { {84156, "An Earnest Proposition"}, {84172, "Just Compensation"}, {84188, "Anthion's Parting Words"} } }
+GQ.Data.questChain[22069] = { Alliance = { {84149, "An Earnest Proposition"}, {84165, "Just Compensation"}, {84181, "Anthion's Parting Words"}, {84197, "Saving the Best for Last"} }, Horde = { {84157, "An Earnest Proposition"}, {84173, "Just Compensation"}, {84189, "Anthion's Parting Words"}, {84205, "Saving the Best for Last"} } }
+GQ.Data.questChain[22077] = { Alliance = { {84153, "An Earnest Proposition"}, {84169, "Just Compensation"} }, Horde = { {84161, "An Earnest Proposition"}, {84177, "Just Compensation"} } }
+GQ.Data.questChain[22096] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"}, {84192, "Anthion's Parting Words"} } }
+GQ.Data.questChain[22098] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"} } }
+GQ.Data.questChain[22099] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"} } }
+GQ.Data.questChain[22100] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"}, {84192, "Anthion's Parting Words"} } }
+GQ.Data.questChain[22101] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"}, {84192, "Anthion's Parting Words"} } }
 GQ.Data.questChain[61] = 1
 GQ.Data.questChain[79] = 1
 GQ.Data.questChain[80] = { {5261, "Eagan Peltskinner"}, {33, "Wolves Across the Border"} }
@@ -926,7 +945,7 @@ GQ.Data.questChain[4129] = 1
 GQ.Data.questChain[4131] = 1
 GQ.Data.questChain[4132] = { {581, "Hunt for Yenniku"}, {582, "Headhunting"} }
 GQ.Data.questChain[4133] = { {581, "Hunt for Yenniku"}, {582, "Headhunting"} }
-GQ.Data.questChain[4134] = 1
+GQ.Data.questChain[4134] = { {588, "The Fate of Yenniku"}, {589, "The Singing Crystals"}, {591, "The Mind's Eye"}, {592, "Saving Yenniku"} }
 GQ.Data.questChain[4135] = 1
 GQ.Data.questChain[4136] = 1
 GQ.Data.questChain[4137] = 1
@@ -1504,7 +1523,7 @@ GQ.Data.questChain[15404] = 1
 GQ.Data.questChain[15405] = 1
 GQ.Data.questChain[15406] = 1
 GQ.Data.questChain[15411] = { {5742, "Redemption"}, {5781, "Of Forgotten Memories"}, {5845, "Of Lost Honor"}, {5846, "Of Love and Family"}, {5848, "Of Love and Family"}, {5861, "Find Myranda"}, {5862, "Scarlet Subterfuge"}, {5944, "In Dreams"} }
-GQ.Data.questChain[15413] = 1
+GQ.Data.questChain[15413] = { {5742, "Redemption"}, {5781, "Of Forgotten Memories"}, {5845, "Of Lost Honor"}, {5846, "Of Love and Family"}, {5848, "Of Love and Family"}, {5861, "Find Myranda"}, {5862, "Scarlet Subterfuge"}, {5944, "In Dreams"} }
 GQ.Data.questChain[15418] = { {5742, "Redemption"}, {5781, "Of Forgotten Memories"}, {5845, "Of Lost Honor"}, {5846, "Of Love and Family"}, {5848, "Of Love and Family"}, {5861, "Find Myranda"}, {5862, "Scarlet Subterfuge"}, {5944, "In Dreams"} }
 GQ.Data.questChain[15421] = { {5742, "Redemption"}, {5781, "Of Forgotten Memories"}, {5845, "Of Lost Honor"}, {5846, "Of Love and Family"}, {5848, "Of Love and Family"}, {5861, "Find Myranda"}, {5862, "Scarlet Subterfuge"}, {5944, "In Dreams"} }
 GQ.Data.questChain[15424] = { {5727, "Hidden Enemies"}, {5728, "Hidden Enemies"}, {5729, "Hidden Enemies"}, {5730, "Hidden Enemies"} }
@@ -2014,6 +2033,151 @@ GQ.Data.questChain[22701] = 1
 GQ.Data.questChain[22702] = 1
 GQ.Data.questChain[217314] = { {79007, "... and that note you found"}, {79192, "Stepping Stones"}, {79980, "Scramble"} }
 GQ.Data.questChain[217315] = { {79007, "... and that note you found"}, {79192, "Stepping Stones"}, {79980, "Scramble"} }
+GQ.Data.questChain[226772] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"} } }
+GQ.Data.questChain[226773] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"}, {84179, "Anthion's Parting Words"}, {84195, "Saving the Best for Last"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"}, {84187, "Anthion's Parting Words"}, {84203, "Saving the Best for Last"} } }
+GQ.Data.questChain[226774] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"}, {84179, "Anthion's Parting Words"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"}, {84187, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226775] = { Alliance = { {84147, "An Earnest Proposition"} }, Horde = { {84155, "An Earnest Proposition"} } }
+GQ.Data.questChain[226776] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"}, {84179, "Anthion's Parting Words"}, {84195, "Saving the Best for Last"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"}, {84187, "Anthion's Parting Words"}, {84203, "Saving the Best for Last"} } }
+GQ.Data.questChain[226777] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"} } }
+GQ.Data.questChain[226778] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"}, {84179, "Anthion's Parting Words"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"}, {84187, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226779] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"}, {84179, "Anthion's Parting Words"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"}, {84187, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226780] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"} } }
+GQ.Data.questChain[226781] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"}, {84179, "Anthion's Parting Words"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"}, {84187, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226782] = { Alliance = { {84147, "An Earnest Proposition"} }, Horde = { {84155, "An Earnest Proposition"} } }
+GQ.Data.questChain[226783] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"}, {84179, "Anthion's Parting Words"}, {84195, "Saving the Best for Last"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"}, {84187, "Anthion's Parting Words"}, {84203, "Saving the Best for Last"} } }
+GQ.Data.questChain[226784] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"} } }
+GQ.Data.questChain[226785] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"}, {84179, "Anthion's Parting Words"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"}, {84187, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226786] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"}, {84179, "Anthion's Parting Words"}, {84195, "Saving the Best for Last"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"}, {84187, "Anthion's Parting Words"}, {84203, "Saving the Best for Last"} } }
+GQ.Data.questChain[226787] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"}, {84179, "Anthion's Parting Words"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"}, {84187, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226788] = { Alliance = { {84147, "An Earnest Proposition"} }, Horde = { {84155, "An Earnest Proposition"} } }
+GQ.Data.questChain[226789] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"} } }
+GQ.Data.questChain[226790] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"}, {84179, "Anthion's Parting Words"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"}, {84187, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226791] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"}, {84179, "Anthion's Parting Words"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"}, {84187, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226792] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"}, {84179, "Anthion's Parting Words"}, {84195, "Saving the Best for Last"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"}, {84187, "Anthion's Parting Words"}, {84203, "Saving the Best for Last"} } }
+GQ.Data.questChain[226793] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"} } }
+GQ.Data.questChain[226794] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"}, {84179, "Anthion's Parting Words"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"}, {84187, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226795] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"}, {84179, "Anthion's Parting Words"}, {84195, "Saving the Best for Last"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"}, {84187, "Anthion's Parting Words"}, {84203, "Saving the Best for Last"} } }
+GQ.Data.questChain[226796] = { Alliance = { {84147, "An Earnest Proposition"} }, Horde = { {84155, "An Earnest Proposition"} } }
+GQ.Data.questChain[226797] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"} } }
+GQ.Data.questChain[226798] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"}, {84179, "Anthion's Parting Words"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"}, {84187, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226799] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"}, {84179, "Anthion's Parting Words"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"}, {84187, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226801] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"}, {84179, "Anthion's Parting Words"}, {84195, "Saving the Best for Last"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"}, {84187, "Anthion's Parting Words"}, {84203, "Saving the Best for Last"} } }
+GQ.Data.questChain[226802] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"} } }
+GQ.Data.questChain[226803] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"}, {84179, "Anthion's Parting Words"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"}, {84187, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226804] = { Alliance = { {84147, "An Earnest Proposition"}, {84163, "Just Compensation"}, {84179, "Anthion's Parting Words"}, {84195, "Saving the Best for Last"} }, Horde = { {84155, "An Earnest Proposition"}, {84171, "Just Compensation"}, {84187, "Anthion's Parting Words"}, {84203, "Saving the Best for Last"} } }
+GQ.Data.questChain[226825] = { Alliance = { {84152, "An Earnest Proposition"}, {84168, "Just Compensation"}, {84184, "Anthion's Parting Words"}, {84200, "Saving the Best for Last"} }, Horde = { {84159, "An Earnest Proposition"}, {84175, "Just Compensation"}, {84191, "Anthion's Parting Words"}, {84207, "Saving the Best for Last"} } }
+GQ.Data.questChain[226826] = { Alliance = { {84152, "An Earnest Proposition"}, {84168, "Just Compensation"}, {84184, "Anthion's Parting Words"} }, Horde = { {84159, "An Earnest Proposition"}, {84175, "Just Compensation"}, {84191, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226827] = { Alliance = { {84152, "An Earnest Proposition"}, {84168, "Just Compensation"}, {84184, "Anthion's Parting Words"} }, Horde = { {84159, "An Earnest Proposition"}, {84175, "Just Compensation"}, {84191, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226828] = { Alliance = { {84152, "An Earnest Proposition"}, {84168, "Just Compensation"} }, Horde = { {84159, "An Earnest Proposition"}, {84175, "Just Compensation"} } }
+GQ.Data.questChain[226829] = { Alliance = { {84152, "An Earnest Proposition"}, {84168, "Just Compensation"}, {84184, "Anthion's Parting Words"}, {84200, "Saving the Best for Last"} }, Horde = { {84159, "An Earnest Proposition"}, {84175, "Just Compensation"}, {84191, "Anthion's Parting Words"}, {84207, "Saving the Best for Last"} } }
+GQ.Data.questChain[226830] = { Alliance = { {84152, "An Earnest Proposition"} }, Horde = { {84159, "An Earnest Proposition"} } }
+GQ.Data.questChain[226831] = { Alliance = { {84152, "An Earnest Proposition"}, {84168, "Just Compensation"}, {84184, "Anthion's Parting Words"} }, Horde = { {84159, "An Earnest Proposition"}, {84175, "Just Compensation"}, {84191, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226832] = { Alliance = { {84152, "An Earnest Proposition"}, {84168, "Just Compensation"} }, Horde = { {84159, "An Earnest Proposition"}, {84175, "Just Compensation"} } }
+GQ.Data.questChain[21995] = { Alliance = { {84154, "An Earnest Proposition"}, {84170, "Just Compensation"}, {84186, "Anthion's Parting Words"} }, Horde = { {84162, "An Earnest Proposition"}, {84178, "Just Compensation"}, {84194, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226857] = { Alliance = { {84154, "An Earnest Proposition"}, {84170, "Just Compensation"}, {84186, "Anthion's Parting Words"} }, Horde = { {84162, "An Earnest Proposition"}, {84178, "Just Compensation"}, {84194, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226858] = { Alliance = { {84154, "An Earnest Proposition"}, {84170, "Just Compensation"}, {84186, "Anthion's Parting Words"} }, Horde = { {84162, "An Earnest Proposition"}, {84178, "Just Compensation"}, {84194, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226859] = { Alliance = { {84154, "An Earnest Proposition"}, {84170, "Just Compensation"}, {84186, "Anthion's Parting Words"} }, Horde = { {84162, "An Earnest Proposition"}, {84178, "Just Compensation"}, {84194, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226860] = { Alliance = { {84154, "An Earnest Proposition"}, {84170, "Just Compensation"}, {84186, "Anthion's Parting Words"}, {84202, "Saving the Best for Last"} }, Horde = { {84162, "An Earnest Proposition"}, {84178, "Just Compensation"}, {84194, "Anthion's Parting Words"}, {84210, "Saving the Best for Last"} } }
+GQ.Data.questChain[226861] = { Alliance = { {84154, "An Earnest Proposition"}, {84170, "Just Compensation"} }, Horde = { {84162, "An Earnest Proposition"}, {84178, "Just Compensation"} } }
+GQ.Data.questChain[226862] = { Alliance = { {84154, "An Earnest Proposition"}, {84170, "Just Compensation"}, {84186, "Anthion's Parting Words"}, {84202, "Saving the Best for Last"} }, Horde = { {84162, "An Earnest Proposition"}, {84178, "Just Compensation"}, {84194, "Anthion's Parting Words"}, {84210, "Saving the Best for Last"} } }
+GQ.Data.questChain[226863] = { Alliance = { {84154, "An Earnest Proposition"} }, Horde = { {84162, "An Earnest Proposition"} } }
+GQ.Data.questChain[226864] = { Alliance = { {84154, "An Earnest Proposition"}, {84170, "Just Compensation"} }, Horde = { {84162, "An Earnest Proposition"}, {84178, "Just Compensation"} } }
+GQ.Data.questChain[226865] = { Alliance = { {84154, "An Earnest Proposition"} }, Horde = { {84162, "An Earnest Proposition"} } }
+GQ.Data.questChain[226866] = { Alliance = { {84154, "An Earnest Proposition"}, {84170, "Just Compensation"} }, Horde = { {84162, "An Earnest Proposition"}, {84178, "Just Compensation"} } }
+GQ.Data.questChain[226867] = { Alliance = { {84154, "An Earnest Proposition"}, {84170, "Just Compensation"}, {84186, "Anthion's Parting Words"} }, Horde = { {84162, "An Earnest Proposition"}, {84178, "Just Compensation"}, {84194, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226868] = { Alliance = { {84154, "An Earnest Proposition"}, {84170, "Just Compensation"}, {84186, "Anthion's Parting Words"} }, Horde = { {84162, "An Earnest Proposition"}, {84178, "Just Compensation"}, {84194, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226869] = { Alliance = { {84154, "An Earnest Proposition"}, {84170, "Just Compensation"}, {84186, "Anthion's Parting Words"}, {84202, "Saving the Best for Last"} }, Horde = { {84162, "An Earnest Proposition"}, {84178, "Just Compensation"}, {84194, "Anthion's Parting Words"}, {84210, "Saving the Best for Last"} } }
+GQ.Data.questChain[226870] = { Alliance = { {84154, "An Earnest Proposition"}, {84170, "Just Compensation"} }, Horde = { {84162, "An Earnest Proposition"}, {84178, "Just Compensation"} } }
+GQ.Data.questChain[226871] = { Alliance = { {84154, "An Earnest Proposition"}, {84170, "Just Compensation"}, {84186, "Anthion's Parting Words"} }, Horde = { {84162, "An Earnest Proposition"}, {84178, "Just Compensation"}, {84194, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226872] = { Alliance = { {84154, "An Earnest Proposition"}, {84170, "Just Compensation"}, {84186, "Anthion's Parting Words"}, {84202, "Saving the Best for Last"} }, Horde = { {84162, "An Earnest Proposition"}, {84178, "Just Compensation"}, {84194, "Anthion's Parting Words"}, {84210, "Saving the Best for Last"} } }
+GQ.Data.questChain[226881] = { Alliance = { {84148, "An Earnest Proposition"}, {84164, "Just Compensation"}, {84180, "Anthion's Parting Words"} }, Horde = { {84156, "An Earnest Proposition"}, {84172, "Just Compensation"}, {84188, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226882] = { Alliance = { {84148, "An Earnest Proposition"}, {84164, "Just Compensation"}, {84180, "Anthion's Parting Words"} }, Horde = { {84156, "An Earnest Proposition"}, {84172, "Just Compensation"}, {84188, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226883] = { Alliance = { {84148, "An Earnest Proposition"}, {84164, "Just Compensation"} }, Horde = { {84156, "An Earnest Proposition"}, {84172, "Just Compensation"} } }
+GQ.Data.questChain[226884] = { Alliance = { {84148, "An Earnest Proposition"}, {84164, "Just Compensation"}, {84180, "Anthion's Parting Words"} }, Horde = { {84156, "An Earnest Proposition"}, {84172, "Just Compensation"}, {84188, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226885] = { Alliance = { {84148, "An Earnest Proposition"} }, Horde = { {84156, "An Earnest Proposition"} } }
+GQ.Data.questChain[226886] = { Alliance = { {84148, "An Earnest Proposition"}, {84164, "Just Compensation"}, {84180, "Anthion's Parting Words"}, {84196, "Saving the Best for Last"} }, Horde = { {84156, "An Earnest Proposition"}, {84172, "Just Compensation"}, {84188, "Anthion's Parting Words"}, {84204, "Saving the Best for Last"} } }
+GQ.Data.questChain[226887] = { Alliance = { {84148, "An Earnest Proposition"}, {84164, "Just Compensation"}, {84180, "Anthion's Parting Words"}, {84196, "Saving the Best for Last"} }, Horde = { {84156, "An Earnest Proposition"}, {84172, "Just Compensation"}, {84188, "Anthion's Parting Words"}, {84204, "Saving the Best for Last"} } }
+GQ.Data.questChain[226888] = { Alliance = { {84148, "An Earnest Proposition"}, {84164, "Just Compensation"} }, Horde = { {84156, "An Earnest Proposition"}, {84172, "Just Compensation"} } }
+GQ.Data.questChain[226905] = { Alliance = { {84153, "An Earnest Proposition"}, {84169, "Just Compensation"} }, Horde = { {84161, "An Earnest Proposition"}, {84177, "Just Compensation"} } }
+GQ.Data.questChain[226906] = { Alliance = { {84153, "An Earnest Proposition"}, {84169, "Just Compensation"}, {84185, "Anthion's Parting Words"}, {84201, "Saving the Best for Last"} }, Horde = { {84161, "An Earnest Proposition"}, {84177, "Just Compensation"}, {84193, "Anthion's Parting Words"}, {84209, "Saving the Best for Last"} } }
+GQ.Data.questChain[226907] = { Alliance = { {84153, "An Earnest Proposition"} }, Horde = { {84161, "An Earnest Proposition"} } }
+GQ.Data.questChain[226908] = { Alliance = { {84153, "An Earnest Proposition"}, {84169, "Just Compensation"}, {84185, "Anthion's Parting Words"} }, Horde = { {84161, "An Earnest Proposition"}, {84177, "Just Compensation"}, {84193, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226909] = { Alliance = { {84153, "An Earnest Proposition"}, {84169, "Just Compensation"}, {84185, "Anthion's Parting Words"}, {84201, "Saving the Best for Last"} }, Horde = { {84161, "An Earnest Proposition"}, {84177, "Just Compensation"}, {84193, "Anthion's Parting Words"}, {84209, "Saving the Best for Last"} } }
+GQ.Data.questChain[226910] = { Alliance = { {84153, "An Earnest Proposition"}, {84169, "Just Compensation"}, {84185, "Anthion's Parting Words"} }, Horde = { {84161, "An Earnest Proposition"}, {84177, "Just Compensation"}, {84193, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226911] = { Alliance = { {84153, "An Earnest Proposition"}, {84169, "Just Compensation"} }, Horde = { {84161, "An Earnest Proposition"}, {84177, "Just Compensation"} } }
+GQ.Data.questChain[226912] = { Alliance = { {84153, "An Earnest Proposition"}, {84169, "Just Compensation"}, {84185, "Anthion's Parting Words"} }, Horde = { {84161, "An Earnest Proposition"}, {84177, "Just Compensation"}, {84193, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226929] = { Alliance = { {84149, "An Earnest Proposition"} }, Horde = { {84157, "An Earnest Proposition"} } }
+GQ.Data.questChain[226930] = { Alliance = { {84149, "An Earnest Proposition"}, {84165, "Just Compensation"} }, Horde = { {84157, "An Earnest Proposition"}, {84173, "Just Compensation"} } }
+GQ.Data.questChain[226931] = { Alliance = { {84149, "An Earnest Proposition"}, {84165, "Just Compensation"}, {84181, "Anthion's Parting Words"} }, Horde = { {84157, "An Earnest Proposition"}, {84173, "Just Compensation"}, {84189, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226932] = { Alliance = { {84149, "An Earnest Proposition"}, {84165, "Just Compensation"}, {84181, "Anthion's Parting Words"}, {84197, "Saving the Best for Last"} }, Horde = { {84157, "An Earnest Proposition"}, {84173, "Just Compensation"}, {84189, "Anthion's Parting Words"}, {84205, "Saving the Best for Last"} } }
+GQ.Data.questChain[226933] = { Alliance = { {84149, "An Earnest Proposition"}, {84165, "Just Compensation"}, {84181, "Anthion's Parting Words"} }, Horde = { {84157, "An Earnest Proposition"}, {84173, "Just Compensation"}, {84189, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226934] = { Alliance = { {84149, "An Earnest Proposition"}, {84165, "Just Compensation"} }, Horde = { {84157, "An Earnest Proposition"}, {84173, "Just Compensation"} } }
+GQ.Data.questChain[226935] = { Alliance = { {84149, "An Earnest Proposition"}, {84165, "Just Compensation"}, {84181, "Anthion's Parting Words"}, {84197, "Saving the Best for Last"} }, Horde = { {84157, "An Earnest Proposition"}, {84173, "Just Compensation"}, {84189, "Anthion's Parting Words"}, {84205, "Saving the Best for Last"} } }
+GQ.Data.questChain[226936] = { Alliance = { {84149, "An Earnest Proposition"}, {84165, "Just Compensation"}, {84181, "Anthion's Parting Words"} }, Horde = { {84157, "An Earnest Proposition"}, {84173, "Just Compensation"}, {84189, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226945] = { Alliance = { {84151, "An Earnest Proposition"}, {84167, "Just Compensation"}, {84183, "Anthion's Parting Words"}, {84199, "Saving the Best for Last"} }, Horde = { {84158, "An Earnest Proposition"}, {84174, "Just Compensation"}, {84190, "Anthion's Parting Words"}, {84206, "Saving the Best for Last"} } }
+GQ.Data.questChain[226946] = { Alliance = { {84151, "An Earnest Proposition"}, {84167, "Just Compensation"}, {84183, "Anthion's Parting Words"} }, Horde = { {84158, "An Earnest Proposition"}, {84174, "Just Compensation"}, {84190, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226947] = { Alliance = { {84151, "An Earnest Proposition"}, {84167, "Just Compensation"}, {84183, "Anthion's Parting Words"}, {84199, "Saving the Best for Last"} }, Horde = { {84158, "An Earnest Proposition"}, {84174, "Just Compensation"}, {84190, "Anthion's Parting Words"}, {84206, "Saving the Best for Last"} } }
+GQ.Data.questChain[226948] = { Alliance = { {84151, "An Earnest Proposition"}, {84167, "Just Compensation"} }, Horde = { {84158, "An Earnest Proposition"}, {84174, "Just Compensation"} } }
+GQ.Data.questChain[226949] = { Alliance = { {84151, "An Earnest Proposition"} }, Horde = { {84158, "An Earnest Proposition"} } }
+GQ.Data.questChain[226950] = { Alliance = { {84151, "An Earnest Proposition"}, {84167, "Just Compensation"} }, Horde = { {84158, "An Earnest Proposition"}, {84174, "Just Compensation"} } }
+GQ.Data.questChain[226951] = { Alliance = { {84151, "An Earnest Proposition"}, {84167, "Just Compensation"}, {84183, "Anthion's Parting Words"} }, Horde = { {84158, "An Earnest Proposition"}, {84174, "Just Compensation"}, {84190, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226952] = { Alliance = { {84151, "An Earnest Proposition"}, {84167, "Just Compensation"}, {84183, "Anthion's Parting Words"} }, Horde = { {84158, "An Earnest Proposition"}, {84174, "Just Compensation"}, {84190, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226953] = { Alliance = { {84151, "An Earnest Proposition"} }, Horde = { {84158, "An Earnest Proposition"} } }
+GQ.Data.questChain[226954] = { Alliance = { {84151, "An Earnest Proposition"}, {84167, "Just Compensation"} }, Horde = { {84158, "An Earnest Proposition"}, {84174, "Just Compensation"} } }
+GQ.Data.questChain[226955] = { Alliance = { {84151, "An Earnest Proposition"}, {84167, "Just Compensation"}, {84183, "Anthion's Parting Words"} }, Horde = { {84158, "An Earnest Proposition"}, {84174, "Just Compensation"}, {84190, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226956] = { Alliance = { {84151, "An Earnest Proposition"}, {84167, "Just Compensation"}, {84183, "Anthion's Parting Words"} }, Horde = { {84158, "An Earnest Proposition"}, {84174, "Just Compensation"}, {84190, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226957] = { Alliance = { {84151, "An Earnest Proposition"}, {84167, "Just Compensation"}, {84183, "Anthion's Parting Words"}, {84199, "Saving the Best for Last"} }, Horde = { {84158, "An Earnest Proposition"}, {84174, "Just Compensation"}, {84190, "Anthion's Parting Words"}, {84206, "Saving the Best for Last"} } }
+GQ.Data.questChain[226958] = { Alliance = { {84151, "An Earnest Proposition"}, {84167, "Just Compensation"} }, Horde = { {84158, "An Earnest Proposition"}, {84174, "Just Compensation"} } }
+GQ.Data.questChain[226959] = { Alliance = { {84151, "An Earnest Proposition"}, {84167, "Just Compensation"}, {84183, "Anthion's Parting Words"} }, Horde = { {84158, "An Earnest Proposition"}, {84174, "Just Compensation"}, {84190, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226960] = { Alliance = { {84151, "An Earnest Proposition"}, {84167, "Just Compensation"}, {84183, "Anthion's Parting Words"}, {84199, "Saving the Best for Last"} }, Horde = { {84158, "An Earnest Proposition"}, {84174, "Just Compensation"}, {84190, "Anthion's Parting Words"}, {84206, "Saving the Best for Last"} } }
+GQ.Data.questChain[226969] = { Alliance = { {84150, "An Earnest Proposition"}, {84166, "Just Compensation"}, {84182, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226970] = { Alliance = { {84150, "An Earnest Proposition"} } }
+GQ.Data.questChain[226971] = { Alliance = { {84150, "An Earnest Proposition"}, {84166, "Just Compensation"} } }
+GQ.Data.questChain[226972] = { Alliance = { {84150, "An Earnest Proposition"}, {84166, "Just Compensation"}, {84182, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226973] = { Alliance = { {84150, "An Earnest Proposition"}, {84166, "Just Compensation"}, {84182, "Anthion's Parting Words"}, {84198, "Saving the Best for Last"} } }
+GQ.Data.questChain[226974] = { Alliance = { {84150, "An Earnest Proposition"}, {84166, "Just Compensation"}, {84182, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226975] = { Alliance = { {84150, "An Earnest Proposition"}, {84166, "Just Compensation"} } }
+GQ.Data.questChain[226976] = { Alliance = { {84150, "An Earnest Proposition"}, {84166, "Just Compensation"}, {84182, "Anthion's Parting Words"}, {84198, "Saving the Best for Last"} } }
+GQ.Data.questChain[226977] = { Alliance = { {84150, "An Earnest Proposition"} } }
+GQ.Data.questChain[226978] = { Alliance = { {84150, "An Earnest Proposition"}, {84166, "Just Compensation"} } }
+GQ.Data.questChain[226979] = { Alliance = { {84150, "An Earnest Proposition"}, {84166, "Just Compensation"}, {84182, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226980] = { Alliance = { {84150, "An Earnest Proposition"}, {84166, "Just Compensation"}, {84182, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226981] = { Alliance = { {84150, "An Earnest Proposition"}, {84166, "Just Compensation"}, {84182, "Anthion's Parting Words"}, {84198, "Saving the Best for Last"} } }
+GQ.Data.questChain[226982] = { Alliance = { {84150, "An Earnest Proposition"}, {84166, "Just Compensation"} } }
+GQ.Data.questChain[226983] = { Alliance = { {84150, "An Earnest Proposition"}, {84166, "Just Compensation"}, {84182, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226984] = { Alliance = { {84150, "An Earnest Proposition"}, {84166, "Just Compensation"}, {84182, "Anthion's Parting Words"}, {84198, "Saving the Best for Last"} } }
+GQ.Data.questChain[226985] = { Alliance = { {84150, "An Earnest Proposition"} } }
+GQ.Data.questChain[226986] = { Alliance = { {84150, "An Earnest Proposition"}, {84166, "Just Compensation"} } }
+GQ.Data.questChain[226987] = { Alliance = { {84150, "An Earnest Proposition"}, {84166, "Just Compensation"}, {84182, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226988] = { Alliance = { {84150, "An Earnest Proposition"}, {84166, "Just Compensation"}, {84182, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226989] = { Alliance = { {84150, "An Earnest Proposition"}, {84166, "Just Compensation"}, {84182, "Anthion's Parting Words"}, {84198, "Saving the Best for Last"} } }
+GQ.Data.questChain[226990] = { Alliance = { {84150, "An Earnest Proposition"}, {84166, "Just Compensation"} } }
+GQ.Data.questChain[226991] = { Alliance = { {84150, "An Earnest Proposition"}, {84166, "Just Compensation"}, {84182, "Anthion's Parting Words"} } }
+GQ.Data.questChain[226992] = { Alliance = { {84150, "An Earnest Proposition"}, {84166, "Just Compensation"}, {84182, "Anthion's Parting Words"}, {84198, "Saving the Best for Last"} } }
+GQ.Data.questChain[227001] = { Horde = { {84160, "An Earnest Proposition"} } }
+GQ.Data.questChain[227002] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"}, {84192, "Anthion's Parting Words"}, {84208, "Saving the Best for Last"} } }
+GQ.Data.questChain[227003] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"}, {84192, "Anthion's Parting Words"} } }
+GQ.Data.questChain[227004] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"}, {84192, "Anthion's Parting Words"}, {84208, "Saving the Best for Last"} } }
+GQ.Data.questChain[227005] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"}, {84192, "Anthion's Parting Words"} } }
+GQ.Data.questChain[227006] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"} } }
+GQ.Data.questChain[227007] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"}, {84192, "Anthion's Parting Words"} } }
+GQ.Data.questChain[227008] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"} } }
+GQ.Data.questChain[227009] = { Horde = { {84160, "An Earnest Proposition"} } }
+GQ.Data.questChain[227010] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"} } }
+GQ.Data.questChain[227011] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"}, {84192, "Anthion's Parting Words"} } }
+GQ.Data.questChain[227012] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"}, {84192, "Anthion's Parting Words"} } }
+GQ.Data.questChain[227013] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"}, {84192, "Anthion's Parting Words"}, {84208, "Saving the Best for Last"} } }
+GQ.Data.questChain[227014] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"} } }
+GQ.Data.questChain[227015] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"}, {84192, "Anthion's Parting Words"} } }
+GQ.Data.questChain[227016] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"}, {84192, "Anthion's Parting Words"}, {84208, "Saving the Best for Last"} } }
+GQ.Data.questChain[227017] = { Horde = { {84160, "An Earnest Proposition"} } }
+GQ.Data.questChain[227018] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"} } }
+GQ.Data.questChain[227019] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"}, {84192, "Anthion's Parting Words"} } }
+GQ.Data.questChain[227020] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"}, {84192, "Anthion's Parting Words"} } }
+GQ.Data.questChain[227021] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"}, {84192, "Anthion's Parting Words"}, {84208, "Saving the Best for Last"} } }
+GQ.Data.questChain[227022] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"} } }
+GQ.Data.questChain[227023] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"}, {84192, "Anthion's Parting Words"} } }
+GQ.Data.questChain[227024] = { Horde = { {84160, "An Earnest Proposition"}, {84176, "Just Compensation"}, {84192, "Anthion's Parting Words"}, {84208, "Saving the Best for Last"} } }
 GQ.Data.questChain[246164] = 1
 GQ.Data.questChain[246165] = 1
 GQ.Data.questChain[246265] = 1
@@ -2049,10 +2213,16 @@ GQ.Data.questChain[257345] = 1
 GQ.Data.questChain[257346] = 1
 GQ.Data.questChain[257943] = 1
 GQ.Data.questChain[258882] = { {92464, "Elemental Unrest"}, {92465, "Agitators"}, {92469, "Return to Rorian"}, {92470, "Foul Matriarch"} }
-GQ.Data.questChain[259890] = { Alliance = { {89001, "Home on the Range"}, {89228, "Winter Frontier Fishery"} }, Horde = { {91488, "Home on the Range"}, {91610, "Winter Frontier Fishery"} } }
-GQ.Data.questChain[260210] = { Alliance = { {89001, "Home on the Range"}, {89228, "Winter Frontier Fishery"}, {89015, "Deadliest Catch"} }, Horde = { {91488, "Home on the Range"}, {91610, "Winter Frontier Fishery"}, {91611, "Deadliest Catch"} } }
-GQ.Data.questChain[260211] = { Alliance = { {89001, "Home on the Range"}, {89228, "Winter Frontier Fishery"}, {89015, "Deadliest Catch"} }, Horde = { {91488, "Home on the Range"}, {91610, "Winter Frontier Fishery"}, {91611, "Deadliest Catch"} } }
-GQ.Data.questChain[260212] = { Alliance = { {89001, "Home on the Range"}, {89228, "Winter Frontier Fishery"}, {89015, "Deadliest Catch"} }, Horde = { {91488, "Home on the Range"}, {91610, "Winter Frontier Fishery"}, {91611, "Deadliest Catch"} } }
+GQ.Data.questChain[259890] = { Alliance = { {89001, "Home on the Range"}, {89013, "Gettin' Buzzed"}, {89228, "Winter Frontier Fishery"} }, Horde = { {91488, "Home on the Range"}, {91608, "Gettin' Buzzed"}, {91610, "Winter Frontier Fishery"} } }
+GQ.Data.questChain[260210] = { Alliance = { {89001, "Home on the Range"}, {89013, "Gettin' Buzzed"}, {89228, "Winter Frontier Fishery"}, {89015, "Deadliest Catch"} }, Horde = { {91488, "Home on the Range"}, {91608, "Gettin' Buzzed"}, {91610, "Winter Frontier Fishery"}, {91611, "Deadliest Catch"} } }
+GQ.Data.questChain[260211] = { Alliance = { {89001, "Home on the Range"}, {89013, "Gettin' Buzzed"}, {89228, "Winter Frontier Fishery"}, {89015, "Deadliest Catch"} }, Horde = { {91488, "Home on the Range"}, {91608, "Gettin' Buzzed"}, {91610, "Winter Frontier Fishery"}, {91611, "Deadliest Catch"} } }
+GQ.Data.questChain[260212] = { Alliance = { {89001, "Home on the Range"}, {89013, "Gettin' Buzzed"}, {89228, "Winter Frontier Fishery"}, {89015, "Deadliest Catch"} }, Horde = { {91488, "Home on the Range"}, {91608, "Gettin' Buzzed"}, {91610, "Winter Frontier Fishery"}, {91611, "Deadliest Catch"} } }
+GQ.Data.questChain[275739] = { {90647, "The Staff of the Mountain"}, {92169, "Paying Back the Pact"}, {92833, "Ve'han's Fall"}, {93848, "Work Well Done"} }
+GQ.Data.questChain[275740] = { {90647, "The Staff of the Mountain"}, {92169, "Paying Back the Pact"}, {92833, "Ve'han's Fall"}, {93848, "Work Well Done"} }
+GQ.Data.questChain[275741] = { {90647, "The Staff of the Mountain"}, {92169, "Paying Back the Pact"}, {92833, "Ve'han's Fall"}, {93848, "Work Well Done"} }
+GQ.Data.questChain[260183] = { {86777, "Master Feardred"}, {86792, "Thinning Their Forces"}, {86796, "Later, Satyr"}, {86797, "Return to Rageroar"}, {86798, "Timbermaw Reinforcements"}, {87346, "Chieftain Bloodmaw"}, {86814, "Blackmaw Counter-Offensive"} }
+GQ.Data.questChain[260184] = { {86777, "Master Feardred"}, {86792, "Thinning Their Forces"}, {86796, "Later, Satyr"}, {86797, "Return to Rageroar"}, {86798, "Timbermaw Reinforcements"}, {87346, "Chieftain Bloodmaw"}, {86814, "Blackmaw Counter-Offensive"} }
+GQ.Data.questChain[260185] = { {86777, "Master Feardred"}, {86792, "Thinning Their Forces"}, {86796, "Later, Satyr"}, {86797, "Return to Rageroar"}, {86798, "Timbermaw Reinforcements"}, {87346, "Chieftain Bloodmaw"}, {86814, "Blackmaw Counter-Offensive"} }
 GQ.Data.questChain[260216] = { {86777, "Master Feardred"}, {86792, "Thinning Their Forces"}, {86796, "Later, Satyr"}, {86797, "Return to Rageroar"}, {86798, "Timbermaw Reinforcements"}, {87346, "Chieftain Bloodmaw"}, {86814, "Blackmaw Counter-Offensive"}, {92065, "Blackmaw Reclamation"} }
 GQ.Data.questChain[260217] = { {86777, "Master Feardred"}, {86792, "Thinning Their Forces"}, {86796, "Later, Satyr"}, {86797, "Return to Rageroar"}, {86798, "Timbermaw Reinforcements"}, {87346, "Chieftain Bloodmaw"}, {86814, "Blackmaw Counter-Offensive"}, {92065, "Blackmaw Reclamation"} }
 GQ.Data.questChain[260218] = { {86777, "Master Feardred"}, {86792, "Thinning Their Forces"}, {86796, "Later, Satyr"}, {86797, "Return to Rageroar"}, {86798, "Timbermaw Reinforcements"}, {87346, "Chieftain Bloodmaw"}, {86814, "Blackmaw Counter-Offensive"}, {92065, "Blackmaw Reclamation"} }
@@ -2163,7 +2333,6 @@ GQ.Data.questChain[270072] = { {500, "Crushridge Bounty"}, {504, "Crushridge War
 GQ.Data.questChain[270074] = 1
 GQ.Data.questChain[270075] = 1
 GQ.Data.questChain[270079] = 1
-GQ.Data.questChain[270080] = 1
 GQ.Data.questChain[270084] = 1
 GQ.Data.questChain[270085] = 1
 GQ.Data.questChain[270090] = 1
@@ -2183,16 +2352,16 @@ GQ.Data.questChain[271766] = { { "Alliance", { {95810, "Lost Relic Carry"}, {988
 GQ.Data.questChain[271767] = { { "Alliance", { {95810, "Lost Relic Carry"}, {98824, "Prehistoric Prism"} } }, { "Horde", { {95664, "Elder Knowledge"}, {98823, "Earthen Echo"} } } }
 GQ.Data.questChain[271768] = 1
 GQ.Data.questChain[271769] = 1
-GQ.Data.questChain[271794] = { {1382, "Strange Alliance"}, {1368, "Gelkis Alliance"}, {1370, "Stealing Supplies"}, {1373, "Ongeku"}, {93034, "Valley of Bones"}, {93035, "Ravaging Ravagers"}, {93041, "Facing the Truth"}, {93044, "A Cleansing Cry"}, {93045, "Test Your Theory"} }
-GQ.Data.questChain[271796] = { {1385, "Brutal Politics"}, {1367, "Magram Alliance"}, {1369, "Broken Tears"}, {92743, "A Conqueror's Crown"}, {92841, "Valley of Bones"}, {92844, "Mountain of Bones"}, {92847, "Corrupting Tears"}, {92873, "Proof of Concept"} }
-GQ.Data.questChain[271797] = { {1385, "Brutal Politics"}, {1367, "Magram Alliance"}, {1369, "Broken Tears"}, {92743, "A Conqueror's Crown"}, {92841, "Valley of Bones"}, {92844, "Mountain of Bones"}, {92847, "Corrupting Tears"}, {92873, "Proof of Concept"} }
-GQ.Data.questChain[271798] = { {1385, "Brutal Politics"}, {1367, "Magram Alliance"}, {1369, "Broken Tears"}, {92743, "A Conqueror's Crown"}, {92841, "Valley of Bones"}, {92844, "Mountain of Bones"}, {92847, "Corrupting Tears"}, {92873, "Proof of Concept"} }
-GQ.Data.questChain[271799] = { {1382, "Strange Alliance"}, {1368, "Gelkis Alliance"}, {1370, "Stealing Supplies"}, {1373, "Ongeku"}, {93034, "Valley of Bones"}, {93035, "Ravaging Ravagers"}, {93041, "Facing the Truth"}, {93044, "A Cleansing Cry"}, {93045, "Test Your Theory"} }
-GQ.Data.questChain[271800] = { {1385, "Brutal Politics"}, {1367, "Magram Alliance"}, {1369, "Broken Tears"}, {92743, "A Conqueror's Crown"}, {92841, "Valley of Bones"}, {92844, "Mountain of Bones"}, {92847, "Corrupting Tears"}, {92873, "Proof of Concept"}, {92893, "No Mercy for the Weak"}, {93066, "Bristleback Retreat"}, {93072, "Long-Term Solutions"}, {93188, "Return to Orgrul"}, {93196, "Khan Jehn"} }
+GQ.Data.questChain[271794] = { Alliance = { {1382, "Strange Alliance"}, {1370, "Stealing Supplies"}, {1373, "Ongeku"}, {93034, "Valley of Bones"}, {93035, "Ravaging Ravagers"}, {93041, "Facing the Truth"}, {93044, "A Cleansing Cry"}, {93045, "Test Your Theory"} }, Horde = { {1368, "Gelkis Alliance"}, {1370, "Stealing Supplies"}, {1373, "Ongeku"}, {93034, "Valley of Bones"}, {93035, "Ravaging Ravagers"}, {93041, "Facing the Truth"}, {93044, "A Cleansing Cry"}, {93045, "Test Your Theory"} } }
+GQ.Data.questChain[271796] = { Alliance = { {1385, "Brutal Politics"}, {1369, "Broken Tears"}, {92743, "A Conqueror's Crown"}, {92841, "Valley of Bones"}, {92844, "Mountain of Bones"}, {92847, "Corrupting Tears"}, {92873, "Proof of Concept"} }, Horde = { {1367, "Magram Alliance"}, {1369, "Broken Tears"}, {92743, "A Conqueror's Crown"}, {92841, "Valley of Bones"}, {92844, "Mountain of Bones"}, {92847, "Corrupting Tears"}, {92873, "Proof of Concept"} } }
+GQ.Data.questChain[271797] = { Alliance = { {1385, "Brutal Politics"}, {1369, "Broken Tears"}, {92743, "A Conqueror's Crown"}, {92841, "Valley of Bones"}, {92844, "Mountain of Bones"}, {92847, "Corrupting Tears"}, {92873, "Proof of Concept"} }, Horde = { {1367, "Magram Alliance"}, {1369, "Broken Tears"}, {92743, "A Conqueror's Crown"}, {92841, "Valley of Bones"}, {92844, "Mountain of Bones"}, {92847, "Corrupting Tears"}, {92873, "Proof of Concept"} } }
+GQ.Data.questChain[271798] = { Alliance = { {1385, "Brutal Politics"}, {1369, "Broken Tears"}, {92743, "A Conqueror's Crown"}, {92841, "Valley of Bones"}, {92844, "Mountain of Bones"}, {92847, "Corrupting Tears"}, {92873, "Proof of Concept"} }, Horde = { {1367, "Magram Alliance"}, {1369, "Broken Tears"}, {92743, "A Conqueror's Crown"}, {92841, "Valley of Bones"}, {92844, "Mountain of Bones"}, {92847, "Corrupting Tears"}, {92873, "Proof of Concept"} } }
+GQ.Data.questChain[271799] = { Alliance = { {1382, "Strange Alliance"}, {1370, "Stealing Supplies"}, {1373, "Ongeku"}, {93034, "Valley of Bones"}, {93035, "Ravaging Ravagers"}, {93041, "Facing the Truth"}, {93044, "A Cleansing Cry"}, {93045, "Test Your Theory"} }, Horde = { {1368, "Gelkis Alliance"}, {1370, "Stealing Supplies"}, {1373, "Ongeku"}, {93034, "Valley of Bones"}, {93035, "Ravaging Ravagers"}, {93041, "Facing the Truth"}, {93044, "A Cleansing Cry"}, {93045, "Test Your Theory"} } }
+GQ.Data.questChain[271800] = { Alliance = { {1385, "Brutal Politics"}, {1369, "Broken Tears"}, {92743, "A Conqueror's Crown"}, {92841, "Valley of Bones"}, {92844, "Mountain of Bones"}, {92847, "Corrupting Tears"}, {92873, "Proof of Concept"}, {92893, "No Mercy for the Weak"}, {93066, "Bristleback Retreat"}, {93072, "Long-Term Solutions"}, {93188, "Return to Orgrul"}, {93196, "Khan Jehn"} }, Horde = { {1367, "Magram Alliance"}, {1369, "Broken Tears"}, {92743, "A Conqueror's Crown"}, {92841, "Valley of Bones"}, {92844, "Mountain of Bones"}, {92847, "Corrupting Tears"}, {92873, "Proof of Concept"}, {92893, "No Mercy for the Weak"}, {93066, "Bristleback Retreat"}, {93072, "Long-Term Solutions"}, {93188, "Return to Orgrul"}, {93196, "Khan Jehn"} } }
 GQ.Data.questChain[271801] = { {93058, "Saving Our Own"}, {93122, "Checking Things Out"}, {93128, "Khan Jehn"} }
 GQ.Data.questChain[271802] = { {93058, "Saving Our Own"}, {93122, "Checking Things Out"}, {93128, "Khan Jehn"} }
-GQ.Data.questChain[271803] = { {1385, "Brutal Politics"}, {1367, "Magram Alliance"}, {1369, "Broken Tears"}, {92743, "A Conqueror's Crown"}, {92841, "Valley of Bones"}, {92844, "Mountain of Bones"}, {92847, "Corrupting Tears"}, {92873, "Proof of Concept"}, {92893, "No Mercy for the Weak"}, {93066, "Bristleback Retreat"}, {93072, "Long-Term Solutions"}, {93188, "Return to Orgrul"}, {93196, "Khan Jehn"} }
-GQ.Data.questChain[271804] = { {1385, "Brutal Politics"}, {1367, "Magram Alliance"}, {1369, "Broken Tears"}, {92743, "A Conqueror's Crown"}, {92841, "Valley of Bones"}, {92844, "Mountain of Bones"}, {92847, "Corrupting Tears"}, {92873, "Proof of Concept"}, {92893, "No Mercy for the Weak"}, {93066, "Bristleback Retreat"}, {93072, "Long-Term Solutions"}, {93188, "Return to Orgrul"}, {93196, "Khan Jehn"} }
+GQ.Data.questChain[271803] = { Alliance = { {1385, "Brutal Politics"}, {1369, "Broken Tears"}, {92743, "A Conqueror's Crown"}, {92841, "Valley of Bones"}, {92844, "Mountain of Bones"}, {92847, "Corrupting Tears"}, {92873, "Proof of Concept"}, {92893, "No Mercy for the Weak"}, {93066, "Bristleback Retreat"}, {93072, "Long-Term Solutions"}, {93188, "Return to Orgrul"}, {93196, "Khan Jehn"} }, Horde = { {1367, "Magram Alliance"}, {1369, "Broken Tears"}, {92743, "A Conqueror's Crown"}, {92841, "Valley of Bones"}, {92844, "Mountain of Bones"}, {92847, "Corrupting Tears"}, {92873, "Proof of Concept"}, {92893, "No Mercy for the Weak"}, {93066, "Bristleback Retreat"}, {93072, "Long-Term Solutions"}, {93188, "Return to Orgrul"}, {93196, "Khan Jehn"} } }
+GQ.Data.questChain[271804] = { Alliance = { {1385, "Brutal Politics"}, {1369, "Broken Tears"}, {92743, "A Conqueror's Crown"}, {92841, "Valley of Bones"}, {92844, "Mountain of Bones"}, {92847, "Corrupting Tears"}, {92873, "Proof of Concept"}, {92893, "No Mercy for the Weak"}, {93066, "Bristleback Retreat"}, {93072, "Long-Term Solutions"}, {93188, "Return to Orgrul"}, {93196, "Khan Jehn"} }, Horde = { {1367, "Magram Alliance"}, {1369, "Broken Tears"}, {92743, "A Conqueror's Crown"}, {92841, "Valley of Bones"}, {92844, "Mountain of Bones"}, {92847, "Corrupting Tears"}, {92873, "Proof of Concept"}, {92893, "No Mercy for the Weak"}, {93066, "Bristleback Retreat"}, {93072, "Long-Term Solutions"}, {93188, "Return to Orgrul"}, {93196, "Khan Jehn"} } }
 GQ.Data.questChain[271805] = { {93058, "Saving Our Own"}, {93122, "Checking Things Out"}, {93128, "Khan Jehn"} }
 GQ.Data.questChain[273654] = 1
 GQ.Data.questChain[273876] = { {92881, "The High Elder's Request"}, {92643, "The Turncoat"}, {92644, "Unfortunate News"}, {94568, "The Cult's True Plans"}, {92640, "Desperate Times"} }
@@ -2284,8 +2453,8 @@ GQ.Data.questChain[279874] = 1
 GQ.Data.questChain[279875] = 1
 GQ.Data.questChain[279876] = 1
 GQ.Data.questChain[279877] = 1
-GQ.Data.questChain[279878] = 1
-GQ.Data.questChain[279879] = 1
+GQ.Data.questChain[279878] = { {203, "The Second Rebellion"}, {204, "Bad Medicine"}, {207, "Kurzen's Mystery"}, {205, "Troll Witchery"}, {95786, "An Acquaintance in Southshore"}, {95788, "Magics of the Drowned City"}, {95798, "The Web of Magic"} }
+GQ.Data.questChain[279879] = { {203, "The Second Rebellion"}, {204, "Bad Medicine"}, {207, "Kurzen's Mystery"}, {205, "Troll Witchery"}, {95786, "An Acquaintance in Southshore"}, {95788, "Magics of the Drowned City"}, {95798, "The Web of Magic"} }
 GQ.Data.questChain[279880] = 1
 GQ.Data.questChain[279881] = 1
 GQ.Data.questChain[279885] = { {629, "The Vile Reef"}, {95748, "The Gurubashi Legends of Old"}, {95770, "Locating the Lost City"}, {95775, "The Drowned City"}, {96078, "A Tale Spun Around the Fire"} }

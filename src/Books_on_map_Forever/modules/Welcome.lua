@@ -68,19 +68,19 @@ local function create()
   tinsert(UISpecialFrames, f:GetName()) -- close with Escape
 
   f.lang = ns.LanguageSelector(f.titleBar)
-  f.lang:SetPoint("RIGHT", f.close, "LEFT", -8, 0)
+  f.lang:SetPoint("RIGHT", f.corner, "LEFT", -8, 0)
 
   -- Header: big icon, name, version, tagline
   local logo = f:CreateTexture(nil, "ARTWORK")
   logo:SetSize(64, 64)
-  logo:SetPoint("TOPLEFT", PAD, -52)
+  logo:SetPoint("TOPLEFT", PAD, -52 - f.shift)
   logo:SetTexture(ns.ADDON_ICON)
   local halo = f:CreateTexture(nil, "BACKGROUND", nil, 1)
   halo:SetTexture(S.MEDIA .. "Glow")
   halo:SetBlendMode("ADD")
   halo:SetSize(120, 120)
   halo:SetPoint("CENTER", logo)
-  halo:SetVertexColor(0.3, 0.7, 1, 0.45)
+  halo:SetVertexColor(S.C.glow[1], S.C.glow[2], S.C.glow[3], 0.45)
 
   local name = S.Text(f, 20, "text")
   name:SetPoint("TOPLEFT", logo, "TOPRIGHT", 14, -4)
@@ -97,8 +97,8 @@ local function create()
 
   -- Features
   local features = S.Section(f, L["Features"])
-  features:SetPoint("TOPLEFT", PAD, -132)
-  features:SetPoint("TOPRIGHT", -PAD, -132)
+  features:SetPoint("TOPLEFT", PAD, -132 - f.shift)
+  features:SetPoint("TOPRIGHT", -PAD, -132 - f.shift)
 
   local grid = CreateFrame("Frame", nil, f)
   grid:SetPoint("TOPLEFT", features, "BOTTOMLEFT", 0, -10)
@@ -131,6 +131,8 @@ local function create()
   open:SetPoint("RIGHT", start, "LEFT", -8, 0)
   local bug = S.Button(f, L["Report a bug"], 130, 28, ns.ReportBug)
   bug:SetPoint("BOTTOMLEFT", PAD, 16)
+  -- Forever theme: the buttons stand on the parchment, under the dark box
+  if f.inset then f.inset:SetPoint("BOTTOMRIGHT", -8, 52) end
 
   f:HookScript("OnShow", function() f.lang.Refresh() end)
   f:Hide()

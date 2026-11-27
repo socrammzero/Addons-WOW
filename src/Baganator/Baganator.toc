@@ -5,7 +5,7 @@
 ## Title-esMX: Baganator
 ## Notes-esES: Gestor de inventario y bolsas para World of Warcraft.
 ## Notes-esMX: Gestor de inventario y bolsas para World of Warcraft.
-## Version: 868
+## Version: 870
 ## Author: plusmouse
 ## OptionalDeps: Syndicator, Masque
 ## SavedVariables: BAGANATOR_CONFIG, BAGANATOR_DATA
@@ -84,8 +84,6 @@ ItemViewCommon\CurrencyBar.lua
 ItemViewCommon\CurrencyBar.xml
 ItemViewCommon\CurrencyPanel.lua
 ItemViewCommon\CurrencyBlizzardTracking.lua
-ItemViewCommon\ButtonVisibility.lua
-ItemViewCommon\ButtonVisibility.xml
 ItemViewCommon\OpenClose.lua
 ItemViewCommon\BackpackView.lua
 ItemViewCommon\BackpackView.xml

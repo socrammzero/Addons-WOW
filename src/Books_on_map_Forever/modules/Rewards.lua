@@ -135,7 +135,7 @@ end
 local function createPanel(f)
   local p = ns.CreateSidePanel(f, L["Rewards"], PANEL_W)
 
-  local y = 46
+  local y = 46 + p.shift
   p.tiers, p.items = {}, {}
   for _, tier in ipairs(TIERS) do
     p.tiers[#p.tiers + 1] = createTier(p, tier, y)

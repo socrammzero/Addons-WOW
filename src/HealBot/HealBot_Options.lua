@@ -8858,7 +8858,14 @@ end
 
 function HealBot_Options_ShowRoleIcon_OnClick(self)
       --HealBot_setCall("HealBot_Options_ShowRoleIcon_OnClick")
-    if hbv_Skins_GetFrameBoolean("Icons", "SHOWROLE", hb_lVars["Frame"])~=self:GetChecked() then
+    local changed=hbv_Skins_GetFrameBoolean("Icons", "SHOWROLE", hb_lVars["Frame"])~=self:GetChecked()
+    -- Selecting a role should not silently leave the shared class/role slot hidden.
+    if self:GetChecked() and not hbv_Skins_GetFrameBoolean("Icons", "SHOWCLASS", hb_lVars["Frame"]) then
+        hbv_Skins_SetFrameVar(true, "Icons", "SHOWCLASS", hb_lVars["Frame"])
+        HealBot_Options_ShowClassIcon:SetChecked(true)
+        changed=true
+    end
+    if changed then
         hbv_Skins_SetFrameVar(self:GetChecked(), "Icons", "SHOWROLE", hb_lVars["Frame"])
         if HealBot_Action_FrameIsVisible(hb_lVars["Frame"]) then 
             if hb_lVars["TestBarsOn"] then
@@ -13458,7 +13465,7 @@ function HealBot_Options_CursorUpdateIcon(infoType, id, info)
             object=_G["HealBot_Options_Button"..id]
             if infoType == "spell" or infoType == "item" then
                 HealBot_Action_SetSpell(cType, HealBot_Action_GetCombo(modifier, HealBot_Options_ComboClass_Button(id)), info)
-                info=HealBot_Action_GetSpell(cType, HealBot_Action_GetCombo(modifier, HealBot_Options_ComboClass_Button(id)))
+                info=HealBot_Action_GetSpellDisplay(cType, HealBot_Action_GetCombo(modifier, HealBot_Options_ComboClass_Button(id)))
             else
                 info=GetMacroInfo(info)
             end
@@ -13546,11 +13553,11 @@ function HealBot_Options_ComboClass_Text()
     local modifier=HealBot_Options_ComboButton_ModifierKey(HealBot_Options_ComboButtons_Modifier)
     HealBot_Action_ClearSpellCache(cType)
 
-    HealBot_Options_Button1:SetText(HealBot_Action_GetSpell(cType, HealBot_Action_GetCombo(modifier, HealBot_Options_ComboClass_Button(1))) or "")
-    HealBot_Options_Button2:SetText(HealBot_Action_GetSpell(cType, HealBot_Action_GetCombo(modifier, HealBot_Options_ComboClass_Button(2))) or "")
-    HealBot_Options_Button3:SetText(HealBot_Action_GetSpell(cType, HealBot_Action_GetCombo(modifier, HealBot_Options_ComboClass_Button(3))) or "")
-    HealBot_Options_Button4:SetText(HealBot_Action_GetSpell(cType, HealBot_Action_GetCombo(modifier, HealBot_Options_ComboClass_Button(4))) or "")
-    HealBot_Options_Button5:SetText(HealBot_Action_GetSpell(cType, HealBot_Action_GetCombo(modifier, HealBot_Options_ComboClass_Button(5))) or "")
+    HealBot_Options_Button1:SetText(HealBot_Action_GetSpellDisplay(cType, HealBot_Action_GetCombo(modifier, HealBot_Options_ComboClass_Button(1))) or "")
+    HealBot_Options_Button2:SetText(HealBot_Action_GetSpellDisplay(cType, HealBot_Action_GetCombo(modifier, HealBot_Options_ComboClass_Button(2))) or "")
+    HealBot_Options_Button3:SetText(HealBot_Action_GetSpellDisplay(cType, HealBot_Action_GetCombo(modifier, HealBot_Options_ComboClass_Button(3))) or "")
+    HealBot_Options_Button4:SetText(HealBot_Action_GetSpellDisplay(cType, HealBot_Action_GetCombo(modifier, HealBot_Options_ComboClass_Button(4))) or "")
+    HealBot_Options_Button5:SetText(HealBot_Action_GetSpellDisplay(cType, HealBot_Action_GetCombo(modifier, HealBot_Options_ComboClass_Button(5))) or "")
 
     for x=1,5 do
         HealBot_Options_ComboClass_SetIcon(x, cType, HealBot_Action_GetCombo(modifier, HealBot_Options_ComboClass_Button(x)))
@@ -13746,7 +13753,8 @@ hb_lVars["SkinsMacrosComboID"]=0
 function HealBot_Options_UpdateMacrosList()
       --HealBot_setCall("HealBot_Options_UpdateMacrosList")
     local numglobal,numperchar=GetNumMacros();
-    local totalMacros=numglobal+numperchar
+    -- Character macros start after the 120 account slots when the client omits the global.
+    local accountMacroSlots=MAX_ACCOUNT_MACROS or 120
     local hbMacroName=nil
     local macroList={}
     for x,_ in pairs(HealBot_Options_NoDuplcates) do
@@ -13759,7 +13767,7 @@ function HealBot_Options_UpdateMacrosList()
             table.insert(macroList,hbMacroName)
         end
     end
-    for j=MAX_ACCOUNT_MACROS+1, numperchar+MAX_ACCOUNT_MACROS, 1 do
+    for j=accountMacroSlots+1, numperchar+accountMacroSlots, 1 do
         hbMacroName=GetMacroInfo(j)
         if hbMacroName and not HealBot_Options_NoDuplcates[hbMacroName] then
             HealBot_Options_NoDuplcates[hbMacroName]=true
@@ -17537,11 +17545,11 @@ function HealBot_Options_clearAuxBars(frame,id)
     HealBot_Aux_clearSummonsAssigned(frame,id)
     HealBot_Aux_clearInHealsAssigned(frame,id)
     HealBot_Aux_clearPowerAssigned(frame,id)
-    HealBot_Aux_clearPowerAltAssigned(button)
+    HealBot_Aux_clearPowerAltAssigned(frame,id)
     HealBot_Aux_clearOverHealAssigned(frame,id)
     HealBot_Aux_clearCastBarAssigned(frame,id)
     HealBot_Aux_clearTotalHealAbsorbsAssigned(frame,id)
-    HealBot_Aux_clearPluginAssigned(button)
+    HealBot_Aux_clearPluginAssigned(frame,id)
     if frame then
         HealBot_Options_setAuxBars(frame,id)
         HealBot_Aux_UpdateAllAuxByType(frame, id)
@@ -24139,9 +24147,9 @@ function HealBot_Options_AdaptiveResetColour_OnClick(aType, override)
         HealBot_Globals.OverrideAdaptiveCol[aType].G=DefaultAdaptiveCol[aType].G
         HealBot_Globals.OverrideAdaptiveCol[aType].B=DefaultAdaptiveCol[aType].B
     else
-        HealBot_Skins_NilColVar("AdaptiveCol", aType, "R")
-        HealBot_Skins_NilColVar("AdaptiveCol", aType, "G")
-        HealBot_Skins_NilColVar("AdaptiveCol", aType, "B")
+        hbv_Skins_NilColVarSkin(Healbot_Config_Skins.Current_Skin, "AdaptiveCol", aType, "R")
+        hbv_Skins_NilColVarSkin(Healbot_Config_Skins.Current_Skin, "AdaptiveCol", aType, "G")
+        hbv_Skins_NilColVarSkin(Healbot_Config_Skins.Current_Skin, "AdaptiveCol", aType, "B")
     end
     HealBot_Timers_Set("LAST","AdaptiveColourUpdate")
 end
@@ -24877,7 +24885,7 @@ function HealBot_Options_SpellsCheckTextValid()
         local modifier=HealBot_Options_ComboButton_ModifierKey(HealBot_Options_ComboButtons_Modifier)
         local g,s
         for x=1,5 do
-            s=HealBot_Action_GetSpell(cType, HealBot_Action_GetCombo(modifier, HealBot_Options_ComboClass_Button(x)))
+            s=HealBot_Action_GetSpellDisplay(cType, HealBot_Action_GetCombo(modifier, HealBot_Options_ComboClass_Button(x)))
             if s then
                 g=_G["HealBot_Options_Button"..x]
                 g:SetText("")
@@ -25449,6 +25457,7 @@ function HealBot_Options_SetTheme(caller)
     HealBot_Options_Content_InnerPanel(_G["HealBot_Options_SkinsFrameIconsDebuff"], 0.5)
     HealBot_Options_Content_InnerPanel(_G["HealBot_Options_SkinsFrameIconsBuff"], 0.5)
     HealBot_Options_Content_InnerPanel(_G["HealBot_Options_SkinsFrameIconsExtra"], 0.5)
+    HealBot_Options_Content_InnerPanel(_G["HealBot_Options_SkinsFrameIconsNative"], 0.5)
     HealBot_Options_Content_InnerPanel(_G["HealBot_Options_SkinsFrameIconsDebuffGeneral"], 0.5)
     HealBot_Options_Content_InnerPanel(_G["HealBot_Options_SkinsFrameIconsDebuffText"], 0.5)
     HealBot_Options_Content_InnerPanel(_G["HealBot_Options_SkinsFrameIconsBuffGeneral"], 0.5)
@@ -25608,6 +25617,7 @@ function HealBot_Options_SetTheme(caller)
     HealBot_Options_InnerContent_Colour(_G["HealBot_Options_SkinsFrameIconsDebuffb"],_G["HealBot_Options_SkinsFrameIconsDebuffbTxt"],false)
     HealBot_Options_InnerContent_Colour(_G["HealBot_Options_SkinsFrameIconsBuffb"],_G["HealBot_Options_SkinsFrameIconsBuffbTxt"],false)
     HealBot_Options_InnerContent_Colour(_G["HealBot_Options_SkinsFrameIconsExtrab"],_G["HealBot_Options_SkinsFrameIconsExtrabTxt"],false)
+    HealBot_Options_InnerContent_Colour(_G["HealBot_Options_SkinsFrameIconsNativeb"],_G["HealBot_Options_SkinsFrameIconsNativebTxt"],false)
     HealBot_Options_InnerContent_Colour(_G[hb_lVars["CurrentSkinsIconsPanelButton"]],
                                         _G[hb_lVars["CurrentSkinsIconsPanelButton"].."Txt"],true)
     HealBot_Options_InnerContent_Colour(_G["HealBot_Options_SkinsFrameIconsDebuffGeneralb"],_G["HealBot_Options_SkinsFrameIconsDebuffGeneralbTxt"],false)
@@ -25700,6 +25710,7 @@ end
 hb_lVars["hbrCode"]=""
 function HealBot_Options_Lang(region, msgchat)
       --HealBot_setCall("HealBot_Options_Lang")
+    HealBot_Options_NativeAuras_SetLanguage(region)
     if region~=hb_lVars["hbrCode"] then
         hb_lVars["hbrCode"]=region
         if region == "ptBR" then
@@ -29524,6 +29535,137 @@ function HealBot_Options_DebuffsGeneralTab(tab)
     end
 end
 
+local debuffIconLocale=(HealBot_Globals and HealBot_Globals.localLang) or GetLocale()
+local debuffIconOptionsGerman=debuffIconLocale=="deDE"
+local debuffIconOptionsSpanish=debuffIconLocale=="esES" or debuffIconLocale=="esMX"
+local debuffIconOptions=debuffIconOptionsGerman and {
+    combat="Symbol im Kampf",
+    outOfCombat="Symbol außerhalb des Kampfes",
+    default="Standard",
+    show="Anzeigen",
+    hide="Ausblenden",
+    selectDebuff="Wähle einen persönlichen Debuff mit Zauber-ID.",
+    help="Standard verwendet die bestehende Einstellung. Die Auswahl gilt nur für das kleine Symbol.",
+    combatHelp="Bei geschützten Debuffs bestimmt WoW, welche Symbole im Kampf einzeln gefiltert werden können.",
+    native="Geschwächte Seele im Kampf (nativ)",
+    nativeHelp="Verwendet WoWs native Anzeige im Kampf für Geschwächte Seele, auch von anderen Priestern. Dabei können weitere Debuffs erscheinen.",
+} or (debuffIconOptionsSpanish and {
+    combat="Icono en combate",
+    outOfCombat="Icono fuera de combate",
+    default="Predeterminado",
+    show="Mostrar",
+    hide="Ocultar",
+    selectDebuff="Selecciona un perjuicio personalizado con ID de hechizo.",
+    help="Predeterminado sigue los ajustes existentes. Esta opción solo afecta al icono pequeño.",
+    combatHelp="WoW determina qué iconos de perjuicio protegidos pueden filtrarse individualmente en combate.",
+    native="Alma debilitada en combate (nativo)",
+    nativeHelp="Usa la visualización nativa de combate de WoW para Alma debilitada, incluso de otros sacerdotes. Pueden aparecer perjuicios adicionales.",
+} or {
+    combat="Icon in combat",
+    outOfCombat="Icon out of combat",
+    default="Default",
+    show="Show",
+    hide="Hide",
+    selectDebuff="Select a custom debuff with a spell ID.",
+    help="Default follows the existing settings. This choice affects only the small icon.",
+    combatHelp="WoW determines which protected debuff icons can be filtered individually in combat.",
+    native="Weakened Soul in combat (native)",
+    nativeHelp="Uses WoW's native combat display for Weakened Soul, including from other priests. Additional debuffs may appear.",
+})
+local debuffIconChoices={
+    {label=debuffIconOptions.default},
+    {label=debuffIconOptions.show,value=true},
+    {label=debuffIconOptions.hide,value=false},
+}
+
+local function HealBot_Options_CustomDebuffIconSpellID()
+    local selected=hb_lVars["CDebuffcustomSpellID"]
+    local category=hb_lVars["CDebuffCatID"]
+    if not selected or category<=1 then return end
+    local spellID=tonumber(selected)
+    if not spellID then
+        local _, _, _, _, _, _, resolvedID=HealBot_WoWAPI_SpellInfo(selected)
+        spellID=resolvedID
+    end
+    if not spellID or spellID<=0 then return end
+    local custom=HealBot_Globals.CustomDebuffs
+    local categories=HealBot_Globals.Custom_Debuff_Categories
+    if custom[selected] and categories[selected]==category then return spellID end
+    local name=HealBot_WoWAPI_SpellName(spellID)
+    if name and custom[name] and categories[name]==category then return spellID end
+end
+
+local function HealBot_Options_UpdateDebuffIconPreference(menu)
+    local spellID=HealBot_Options_CustomDebuffIconSpellID()
+    local canEdit=spellID and HealBot_Aura_GetDebuffIconPreference and HealBot_Aura_SetDebuffIconPreference
+    local value
+    if canEdit then
+        value=HealBot_Aura_GetDebuffIconPreference(spellID,menu==HealBot_Options_DebuffIconInCombat)
+        UIDropDownMenu_EnableDropDown(menu)
+    else
+        UIDropDownMenu_DisableDropDown(menu)
+    end
+    for _, choice in ipairs(debuffIconChoices) do
+        if choice.value==value then
+            UIDropDownMenu_SetText(menu,choice.label)
+            break
+        end
+    end
+end
+
+function HealBot_Options_DebuffIconPreference_DropDown(menu, level)
+    local spellID=HealBot_Options_CustomDebuffIconSpellID()
+    if not spellID or not HealBot_Aura_GetDebuffIconPreference or not HealBot_Aura_SetDebuffIconPreference then return end
+    local inCombat=menu==HealBot_Options_DebuffIconInCombat
+    local value=HealBot_Aura_GetDebuffIconPreference(spellID,inCombat)
+    for _, choice in ipairs(debuffIconChoices) do
+        local info=UIDropDownMenu_CreateInfo()
+        info.text=choice.label
+        info.checked=choice.value==value
+        info.func=function()
+            if spellID~=HealBot_Options_CustomDebuffIconSpellID() then return end
+            HealBot_Aura_SetDebuffIconPreference(spellID,inCombat,choice.value)
+            HealBot_Options_UpdateDebuffIconPreference(menu)
+        end
+        UIDropDownMenu_AddButton(info,level)
+    end
+end
+
+function HealBot_Options_DebuffIconPreferenceTooltip(menu, show)
+    if not show then
+        GameTooltip:Hide()
+        return
+    end
+    local inCombat=menu==HealBot_Options_DebuffIconInCombat
+    GameTooltip:SetOwner(menu,"ANCHOR_RIGHT")
+    GameTooltip:SetText(inCombat and debuffIconOptions.combat or debuffIconOptions.outOfCombat)
+    if HealBot_Options_CustomDebuffIconSpellID() then
+        GameTooltip:AddLine(debuffIconOptions.help,1,1,1,true)
+        if inCombat then GameTooltip:AddLine(debuffIconOptions.combatHelp,1,1,1,true) end
+    else
+        GameTooltip:AddLine(debuffIconOptions.selectDebuff,1,1,1,true)
+    end
+    GameTooltip:Show()
+end
+
+function HealBot_Options_WeakenedSoulNative_OnClick(self)
+    if HealBot_Forever_SetWeakenedSoulNativeEnabled then
+        HealBot_Forever_SetWeakenedSoulNativeEnabled(not not self:GetChecked())
+    end
+    self:SetChecked(HealBot_Globals.CombatAurasNativeWeakenedSoul)
+end
+
+function HealBot_Options_WeakenedSoulNativeTooltip(self, show)
+    if not show then
+        GameTooltip:Hide()
+        return
+    end
+    GameTooltip:SetOwner(self,"ANCHOR_RIGHT")
+    GameTooltip:SetText(debuffIconOptions.native)
+    GameTooltip:AddLine(debuffIconOptions.nativeHelp,1,1,1,true)
+    GameTooltip:Show()
+end
+
 function HealBot_Options_DebuffsCustomTab(tab)
       --HealBot_setCall("HealBot_Options_DebuffsCustomTab")
     if not HealBot_Options_TabRunOnce[tab] then
@@ -29540,6 +29682,11 @@ function HealBot_Options_DebuffsCustomTab(tab)
         HealBot_Options_SetLabel("HealBot_Options_CDCIconGlowTxtC",HEALBOT_SKIN_ICONGLOW)
         HealBot_Options_SetLabel("HealBot_Options_CDCIconSetTxt", HEALBOT_SKIN_ICONSET)
         HealBot_Options_SetLabel("HealBot_Options_CDCIconSetTxtC",HEALBOT_SKIN_ICONSET)
+        HealBot_Options_DebuffIconInCombat.initialize=HealBot_Options_DebuffIconPreference_DropDown
+        HealBot_Options_DebuffIconOutOfCombat.initialize=HealBot_Options_DebuffIconPreference_DropDown
+        HealBot_Options_SetLabel("HealBot_Options_DebuffIconInCombatLabel",debuffIconOptions.combat)
+        HealBot_Options_SetLabel("HealBot_Options_DebuffIconOutOfCombatLabel",debuffIconOptions.outOfCombat)
+        HealBot_Options_SetText(HealBot_Options_WeakenedSoulNative,debuffIconOptions.native)
         HealBot_Options_CDCAllDisease:SetChecked(HealBot_Config_Cures.HealBot_Custom_Debuffs_All[HEALBOT_DISEASE_en])
         HealBot_Options_SetText(HealBot_Options_CDCAllDisease,HEALBOT_OPTIONS_CUSTOM_ALLDISEASE)
         HealBot_Options_CDCAllMagic:SetChecked(HealBot_Config_Cures.HealBot_Custom_Debuffs_All[HEALBOT_MAGIC_en])
@@ -29618,6 +29765,14 @@ function HealBot_Options_DebuffsCustomTab(tab)
     UIDropDownMenu_SetText(HealBot_Options_CDCIDMethod, HealBot_Options_Class_HoTctlIDMethod_List[(HealBot_Globals.CustomDebuffIDMethod[hb_lVars["CDebuffcustomSpellID"]] or 2)])
     HealBot_Options_SetEnableDisableCDBtn()
     HealBot_Options_CDebuffTag:SetText(HealBot_Globals.CDCTag[hb_lVars["CDebuffcustomSpellID"]] or "")
+    HealBot_Options_UpdateDebuffIconPreference(HealBot_Options_DebuffIconInCombat)
+    HealBot_Options_UpdateDebuffIconPreference(HealBot_Options_DebuffIconOutOfCombat)
+    if HEALBOT_FOREVER and HealBot_Forever_SetWeakenedSoulNativeEnabled then
+        HealBot_Options_WeakenedSoulNative:SetChecked(HealBot_Globals.CombatAurasNativeWeakenedSoul)
+        HealBot_Options_WeakenedSoulNative:Show()
+    else
+        HealBot_Options_WeakenedSoulNative:Hide()
+    end
     HealBot_SetCDCBarColours()
 end
 
@@ -30206,6 +30361,7 @@ local HealBot_Options_TabFuncs={
                                 ["SkinsFramesIconsDebuffsGeneral"]=HealBot_Options_SkinsFramesIconsDebuffsGeneralTab,
                                 ["SkinsFramesIconsDebuffsText"]=HealBot_Options_SkinsFramesIconsDebuffsTextTab,
                                 ["SkinsFramesIconsBuffsGeneral"]=HealBot_Options_SkinsFramesIconsBuffsGeneralTab,
+                                ["SkinsFramesIconsNative"]=HealBot_Options_SkinsFramesIconsNativeTab,
                                 ["SkinsFramesIconsBuffsText"]=HealBot_Options_SkinsFramesIconsBuffsTextTab,
                                 ["SkinsFramesIconsExtrasClass"]=HealBot_Options_SkinsFramesIconsExtrasClassTab,
                                 ["SkinsFramesIconsExtrasRank"]=HealBot_Options_SkinsFramesIconsExtrasRankTab,
@@ -31417,7 +31573,7 @@ function HealBot_Options_InitCopyTabs()
             g=_G["HealBot_Options_CopyTab21"]
         end
     end
-    g:SetChecked(true)
+    if g then g:SetChecked(true) end
 
     local i=0
     for x=1,10 do
@@ -31466,7 +31622,10 @@ function HealBot_Options_ShowSkinsPanel(frameName, hbFrameID)
     if hbCurSkinSubFrameID == 1008 or hbCurSkinSubFrameID>1009 then
         g:Show()
         g=_G["HealBot_Options_ApplyTab2Frames"]
-        if hbCurSkinSubFrameID ~= 1015 then
+        if hbCurSkinSubFrameID == 1014 and hb_lVars["CurrentSkinsIconsPanel"] == "HealBot_Options_SkinsFrameIconsNative" then
+            HealBot_Options_FramesSelFrame:Hide()
+            g:Hide()
+        elseif hbCurSkinSubFrameID ~= 1015 then
             g:Show()
         else
             g:Hide()
@@ -31733,6 +31892,9 @@ function HealBot_Options_ShowIconPanel(frameName, buttonName, tab, isParent)
                                         _G[hb_lVars["CurrentSkinsIconsPanelButton"].."Txt"],false)
     hb_lVars["CurrentSkinsIconsPanel"]=frameName
     hb_lVars["CurrentSkinsIconsPanelButton"]=buttonName
+    local perFrame=frameName~="HealBot_Options_SkinsFrameIconsNative"
+    HealBot_Options_ObjectsShowHide("HealBot_Options_FramesSelFrame",perFrame)
+    HealBot_Options_ObjectsShowHide("HealBot_Options_ApplyTab2Frames",perFrame)
     HealBot_Options_InnerContent_Colour(_G[hb_lVars["CurrentSkinsIconsPanelButton"]],
                                         _G[hb_lVars["CurrentSkinsIconsPanelButton"].."Txt"],true)
 end

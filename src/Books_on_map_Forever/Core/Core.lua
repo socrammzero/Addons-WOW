@@ -91,6 +91,7 @@ f:SetScript("OnEvent", function(_, event, arg1)
     ns.db = BooksOnMapForeverDB
     BooksOnMapForeverGlobal = BooksOnMapForeverGlobal or {} -- account-wide (welcome page)
     ns.global = BooksOnMapForeverGlobal
+    ns.Skin.ApplyTheme(ns.global.theme) -- before any window is built (changing it reloads the UI)
     ns.db.collected = ns.db.collected or {}
     removeOtherFactionBooks()
     ns.ApplyLanguage(ns.db.lang)

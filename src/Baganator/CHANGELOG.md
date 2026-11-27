@@ -1,10 +1,8 @@
 # Baganator
 
-## [868](https://github.com/TheMouseNest/Baganator/tree/868) (2026-11-21)
-[Full Changelog](https://github.com/TheMouseNest/Baganator/compare/867...868) 
+## [870](https://github.com/TheMouseNest/Baganator/tree/870) (2026-11-26)
+[Full Changelog](https://github.com/TheMouseNest/Baganator/compare/869...870) 
 
-- Forever: Single: Bank: Add collapsing bag sections based on bag type  
-- Forever: Categories: Show bag type markers in bank  
-- Gamepad: Hide close button on bank  
-- Forever: Use new Syndicator keyword "spell reagent" for spell reagents category  
-- Mac: Fix pattern for cleaning equipment sets detection pattern  
+- Forever: Single: Fix bank view when search box disabled  
+- Hide priority slider on TSM category too, as it doesn't do anything  
+- Forever: Fix Blizzard right-click bag menu to show reagent bag too  
