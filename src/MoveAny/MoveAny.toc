@@ -1,6 +1,6 @@
 ## Interface: 16001
 
-## Version: 1.14.30
+## Version: 1.14.33
 ## Title: MoveAny by |cff55d2ffD4KiR |T132115:16:16:0:0|t
 ## Notes: MoveAny is an add-on that lets you unlock and move user interface elements
 ## Notes-deDE: MoveAny ist ein Add-on, mit dem Sie Elemente der Benutzeroberfläche entsperren und verschieben können
@@ -32,6 +32,7 @@
 ## X-Wago-ID: e56n3pK9
 ## IconTexture: 135994
 
+compat335.lua
 libs\D4Lib\D4Lib.xml
 libs\profiler.lua
 
