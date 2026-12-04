@@ -419,6 +419,7 @@ function HealBot_Lang_esALL()
     HEALBOT_OPTIONS_SHOWHEALTHONBAR        = "Mostrar salud en la barra";
     HEALBOT_OPTIONS_HIDEHEALTHONMAX        = "Ocultar salud al máximo";
     HEALBOT_OPTIONS_HEALTHINCPERCENT       = "Incluir porcentaje";
+    HEALBOT_OPTIONS_HEALTHINCMAX           = "Incluir salud máxima";
     HEALBOT_OPTIONS_HEALTHINVEHSHOWPLAYER  = "En vehículo, mostrar también al jugador";
     HEALBOT_OPTIONS_SHOWTEXT               = "Mostrar texto";
     HEALBOT_OPTIONS_VERTTEXT               = "Texto vertical";

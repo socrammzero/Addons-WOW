@@ -7,7 +7,7 @@ local CHARACTERS = {
 	["Player-6949-0021A0D8"] = true,
 	["Player-6949-05E29238"] = true,
 };
-local locale = GetLocale();
+local locale = GetLocale and GetLocale();
 local isSpanish = (locale == "esES" or locale == "esMX");
 local LINE = isSpanish
 	and [[|TInterface\AddOns\ForeverLootSparkles\Icon:0|t Creador de Forever Loot Sparkles]]

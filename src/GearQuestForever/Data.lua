@@ -1799,6 +1799,10 @@ GQ.Data.RUNE_BROKER_HORDE = {
     [206381] = true, [206382] = true, [206386] = true, [206387] = true,
     [206388] = true, [225838] = true,
 }
+GQ.Data.RUNE_BROKER_BOTH = {
+    [206954] = true, [208414] = true, [208689] = true,
+    [210534] = true, [220915] = true, [227444] = true,
+}
 GQ.Data.RUNE_BROKER_INSTRUCTIONS = {
     Alliance = "Bought from Rune Broker in Stormwind, Ironforge, Darnassus, Elwynn Forest, Dun Morogh, and Teldrassil.",
     Horde = "Bought from Rune Broker in Orgrimmar, Thunder Bluff, Undercity, Durotar, Mulgore, and Tirisfal Glades.",
@@ -1916,10 +1920,11 @@ function GQ.Data:EntryMatchesPlayerFaction(entry)
     end
 
     local itemId = entry.itemId
-    if faction == "Horde" and itemId and self.RUNE_BROKER_ALLIANCE[itemId] then
+    -- Rune Broker relics are not hunts. Wowhead still marks them unconfirmed.
+    if itemId and (self.RUNE_BROKER_ALLIANCE[itemId] or self.RUNE_BROKER_HORDE[itemId] or self.RUNE_BROKER_BOTH[itemId]) then
         return false
     end
-    if faction == "Alliance" and itemId and self.RUNE_BROKER_HORDE[itemId] then
+    if entry.npc == "Rune Broker" then
         return false
     end
 
@@ -2049,7 +2054,13 @@ function GQ.Data:StripGenericVendorCost(text)
 end
 
 -- copper is the in-game money price. honor is honor points. tokens are
--- {count, icon} pairs, icon without the Interface\\Icons\\ prefix.
+-- {count, icon} or {count, icon, id}. The icon has no Interface\\Icons\\
+-- prefix. Honor, a mark, and Tarnished Undermine Real (3469) are buttons
+-- so the tooltip can open. Honor uses the faction honor icon. The id on
+-- a mark is the item. Honor Points are currency 1792.
+local UNDERMINE_REAL = 3469
+local HONOR_CURRENCY = 1792
+
 function GQ.Data:VendorCostLine(entry)
     local row = self.vendorCost and entry and entry.itemId and self.vendorCost[entry.itemId]
     if type(row) ~= "table" then
@@ -2063,10 +2074,28 @@ function GQ.Data:VendorCostLine(entry)
             copper = row.sellers[npc]
         end
     end
-    local parts = {}
+    local segments = {}
+    local hover = false
+    local function addText(text)
+        if not text or text == "" then
+            return
+        end
+        local last = segments[#segments]
+        if last and last.text then
+            last.text = last.text .. text
+        else
+            segments[#segments + 1] = { text = text }
+        end
+    end
+    local function addIcon(icon)
+        segments[#segments + 1] = icon
+        hover = true
+    end
+    addText("Costs ")
     local coins = self:CoinIcons(copper)
     if coins then
-        parts[#parts + 1] = coins
+        addText(coins)
+        addText(" ")
     end
     local honor = tonumber(row.honor)
     if honor and honor > 0 then
@@ -2074,22 +2103,55 @@ function GQ.Data:VendorCostLine(entry)
         local texture = faction == "Horde"
             and "Interface\\PVPFrame\\PVP-Currency-Horde"
             or "Interface\\PVPFrame\\PVP-Currency-Alliance"
-        parts[#parts + 1] = self:HuntIconCount(math.floor(honor), texture)
+        addText(tostring(math.floor(honor)))
+        addIcon({ currencyId = HONOR_CURRENCY, icon = texture })
+        addText(" ")
     end
     if type(row.tokens) == "table" then
         for i = 1, #row.tokens do
             local token = row.tokens[i]
             local count = token and tonumber(token[1])
             local icon = token and token[2]
+            local currencyId = token and tonumber(token[3])
             if count and count > 0 and type(icon) == "string" and icon ~= "" then
-                parts[#parts + 1] = self:HuntIconCount(math.floor(count), "Interface\\Icons\\" .. icon)
+                count = math.floor(count)
+                addText(tostring(count))
+                if currencyId == UNDERMINE_REAL then
+                    addIcon({
+                        currencyId = currencyId,
+                        icon = "Interface\\Icons\\" .. icon,
+                    })
+                elseif currencyId then
+                    addIcon({
+                        itemId = currencyId,
+                        icon = "Interface\\Icons\\" .. icon,
+                    })
+                else
+                    addIcon({ icon = "Interface\\Icons\\" .. icon })
+                end
+                addText(" ")
             end
         end
     end
-    if #parts == 0 then
+    local last = segments[#segments]
+    if last and last.text then
+        last.text = last.text:gsub("%s+$", "")
+        if last.text == "" then
+            segments[#segments] = nil
+        end
+    end
+    if #segments == 0 or (not hover and not coins) then
         return nil
     end
-    return "Costs " .. table.concat(parts, " ") .. "."
+    addText(".")
+    if not hover then
+        local text = ""
+        for i = 1, #segments do
+            text = text .. (segments[i].text or "")
+        end
+        return text
+    end
+    return nil, { segments = segments }
 end
 
 local PVP_RANK_TITLES = {
@@ -3773,7 +3835,6 @@ function GQ.Data:RefreshPendingTooltip(tooltip, entry, forceFallback)
     if entry.itemId then
         self:ApplyImbueTooltipLines(tooltip, entry.itemId)
     end
-    self:AppendAuctionatorTooltip(tooltip, entry)
     self:AppendGearScoreLine(tooltip, entry)
     self:AppendOtherSpecRanksForEntry(tooltip, entry)
     if tooltip.Show then
@@ -4161,31 +4222,6 @@ function GQ.Data:PopulateEntryItemTooltip(tooltip, entry)
     return true
 end
 
-function GQ.Data:AuctionatorTooltipEnabled()
-    local auctionator = Auctionator
-    if not auctionator or not auctionator.Tooltip or not auctionator.Tooltip.ShowTipWithPricing then
-        return false
-    end
-    if C_AddOns and C_AddOns.IsAddOnLoaded then
-        return C_AddOns.IsAddOnLoaded("Auctionator") and true or false
-    end
-    if IsAddOnLoaded then
-        return IsAddOnLoaded("Auctionator") and true or false
-    end
-    return false
-end
-
-function GQ.Data:AppendAuctionatorTooltip(tooltip, entry)
-    if not tooltip or not entry or not entry.itemId or not self:AuctionatorTooltipEnabled() then
-        return
-    end
-    local link = self:GetEntryItemHyperlink(entry)
-    if not link then
-        return
-    end
-    pcall(Auctionator.Tooltip.ShowTipWithPricing, tooltip, link, 1)
-end
-
 function GQ.Data:ShowEntryItemTooltip(tooltip, owner, entry, anchor, ...)
     if not tooltip or not entry or not entry.itemId then
         return
@@ -4197,7 +4233,6 @@ function GQ.Data:ShowEntryItemTooltip(tooltip, owner, entry, anchor, ...)
     tooltip:SetOwner(owner, anchor or "ANCHOR_RIGHT", ...)
     self:PopulateEntryItemTooltip(tooltip, entry)
     self:ApplyImbueTooltipLines(tooltip, entry.itemId)
-    self:AppendAuctionatorTooltip(tooltip, entry)
     self:AppendGearScoreLine(tooltip, entry)
     self:AppendOtherSpecRanksForEntry(tooltip, entry)
     tooltip:Show()
@@ -4892,7 +4927,14 @@ function GQ.Data:PreviousLevelShownKeys()
     end
     local function addSlot(slotName)
         return withProbe(function()
-            local top = self:GetTopUpgradesForSlot(slotName)
+            -- The hunt list shows Hunts per gear slot, which can be more than
+            -- the three the score bar uses. A rank that was already on that
+            -- longer list is not new this level.
+            local limit = 3
+            if GQ.Log and GQ.Log.HuntsPerSlot then
+                limit = GQ.Log:HuntsPerSlot()
+            end
+            local top = self:GetTopUpgradesForSlot(slotName, limit)
             for j = 1, #top do
                 local key = self:EntryListKey(top[j])
                 if key then

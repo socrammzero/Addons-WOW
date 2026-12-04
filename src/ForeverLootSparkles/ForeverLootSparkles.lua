@@ -3,7 +3,17 @@
 -- cvar change. The outline mode is the player's: up to 1.3.0 it was forced
 -- off, which took away the Self Highlight outline (CurseForge issue #1).
 
-local ADDON_NAME = ...;
+local ADDON_NAME, ns = ...;
+local L = ns.L;
+
+local locale = GetLocale and GetLocale();
+if locale == "esES" or locale == "esMX" then
+	L["|cffff8000Forever Loot Sparkles:|r restart the game to remove the sparkles. /reload is not enough."] =
+		"|cffff8000Forever Loot Sparkles:|r reinicia el juego para quitar los destellos. /reload no es suficiente.";
+	L["Show quest item sparkles"] = "Mostrar destellos en objetos de misión";
+	L["Keeps the game's loot sparkle on, even after a graphics preset turns it off. Your outline mode is left as you set it. Switching this off takes effect after restarting the game."] =
+		"Mantiene activo el destello de botín del juego, incluso cuando un ajuste preestablecido de gráficos lo desactiva. Tu modo de contorno se mantiene tal como lo configuraste. Desactivar esta opción surte efecto tras reiniciar el juego.";
+end
 
 local WANTED = {
 	outlineModeShowLootEffectWhenDisabled = "1",
@@ -115,18 +125,6 @@ local function ScheduleApply(delay)
 	timerFrame:Show();
 end
 
-local locale = GetLocale();
-local isSpanish = (locale == "esES" or locale == "esMX");
-local TEXT_RESTART = isSpanish
-	and "|cffff8000Forever Loot Sparkles:|r reinicia el juego para quitar los destellos. /reload no es suficiente."
-	or "|cffff8000Forever Loot Sparkles:|r restart the game to remove the sparkles. /reload is not enough.";
-local TEXT_ENABLED = isSpanish
-	and "Mostrar destellos en objetos de misión"
-	or "Show quest item sparkles";
-local TEXT_ENABLED_TIP = isSpanish
-	and "Mantiene activo el destello de botín del juego, incluso cuando un ajuste preestablecido de gráficos lo desactiva. Tu modo de contorno se mantiene tal como lo configuraste. Desactivar esta opción surte efecto tras reiniciar el juego."
-	or "Keeps the game's loot sparkle on, even after a graphics preset turns it off. Your outline mode is left as you set it. Switching this off takes effect after restarting the game.";
-
 local function OnEnabledChanged(_, value)
 	if value then
 		sparklesShown = true;
@@ -139,7 +137,7 @@ local function OnEnabledChanged(_, value)
 		-- not enough). Told in chat: a shown predicate on a settings initializer
 		-- runs addon code inside Blizzard's options search and taints it.
 		if sparklesShown then
-			print(TEXT_RESTART);
+			print(L["|cffff8000Forever Loot Sparkles:|r restart the game to remove the sparkles. /reload is not enough."]);
 		end
 	end
 end
@@ -148,9 +146,10 @@ local function RegisterOptions()
 	local category = Settings.RegisterVerticalLayoutCategory("Forever Loot Sparkles");
 
 	local setting = Settings.RegisterAddOnSetting(category, "FOREVER_LOOT_SPARKLES_ENABLED", "enabled",
-		db, Settings.VarType.Boolean, TEXT_ENABLED, Settings.Default.True);
+		db, Settings.VarType.Boolean, L["Show quest item sparkles"], Settings.Default.True);
 	setting:SetValueChangedCallback(OnEnabledChanged);
-	Settings.CreateCheckbox(category, setting, TEXT_ENABLED_TIP);
+	Settings.CreateCheckbox(category, setting,
+		L["Keeps the game's loot sparkle on, even after a graphics preset turns it off. Your outline mode is left as you set it. Switching this off takes effect after restarting the game."]);
 
 	Settings.RegisterAddOnCategory(category);
 end

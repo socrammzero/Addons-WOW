@@ -723,7 +723,11 @@ SlashCmdList.FLSCOLOR = function(message)
 			return;
 		end
 	end
-	print("|cffffd200Forever Loot Sparkles - Hierbas y minerales:|r " .. L.OPEN_HINT);
+	local locale = GetLocale and GetLocale();
+	local prefix = (locale == "esES" or locale == "esMX")
+		and "Forever Loot Sparkles - Hierbas y minerales:"
+		or "Forever Loot Sparkles - Herbs & Ores:";
+	print("|cffffd200" .. prefix .. "|r " .. L.OPEN_HINT);
 end
 
 -- Forever Loot Sparkles 2.x dropped the herb/ore/corpse/quest sparkles;
